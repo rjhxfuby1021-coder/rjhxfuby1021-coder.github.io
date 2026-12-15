@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тестовый бот — 8 сценариев общения</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f2;color:#191a18;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,92%);margin:clamp(24px,5vw,68px) auto}
+a{color:inherit;text-underline-offset:4px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{background:#d5ff45;padding:6px 16px;border-radius:40px}
+h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.05em;line-height:1.04;margin:36px 0 16px}
+p{max-width:660px;color:#535550;margin:0}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:32px 0}
+nav a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;background:white;border:1px solid #dedfd9;border-radius:18px;padding:20px;text-decoration:none}
+nav a:hover,nav a:focus-visible{border-color:#191a18;background:#f1ffbe}
+i{font-style:normal;font-size:24px}
+strong{font-size:18px;line-height:1.2}
+small{display:block;color:#575956;font-size:14px;margin-top:5px}
+@media(max-width:720px){nav{grid-template-columns:1fr;gap:10px;margin:20px 0}nav a{padding:14px;gap:10px}strong{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html">← Все стили</a><b>Тестовый бот</b></header>
+<h1>Выберите сценарий общения</h1>
+<p>Пройдите путь клиента прямо в чате на сайте. Паузы сокращены до нескольких секунд, оплата демонстрационная.</p>
+<nav aria-label="Сценарии бота"></nav>
+<footer><span>Хотите проверить уведомления?</span><a href="https://t.me/Bot_PortfolioRabot">Запустить бота в Telegram ↗</a></footer>
+</main>
+<script src="assets/data.js"></script>
+<script>
+const style = new URLSearchParams(location.search).get('style');
+const folder = /^[a-z]+$/.test(style || '') && style !== 'ai' ? style : 'business';
+for (const [code,icon,title,description] of DATA.bot.scenarios) {
+  const link = document.createElement('a');
+  link.href = folder + '/bot.html?start=' + code + '#botchat-mount';
+  link.innerHTML = '<i aria-hidden="true"></i><div><strong></strong><small></small></div><span aria-hidden="true">→</span>';
+  link.querySelector('i').textContent = icon;
+  link.querySelector('strong').textContent = title;
+  link.querySelector('small').textContent = description;
+  document.querySelector('nav').append(link);
+}
+</script>
+</body>
+</html>

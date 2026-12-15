@@ -1,0 +1,11 @@
+/* Spacing shared by the assembled themes. Keep the original section backgrounds. */
+body { --pk-space:clamp(20px,2.6vw,42px); }
+body section:not(.win) + section:not(.win),
+body .sec + .sec { margin-block-start:var(--pk-space); }
+body :is(.cards,.posts,.bento,.casegrid,.faq-grid) { row-gap:clamp(22px,2.4vw,36px); }
+body .bento { column-gap:clamp(14px,1.8vw,26px); }
+body .sheet .cell:not(.big) { padding-block:11px; }
+body .win .body { padding:clamp(15px,1.5vw,22px); }
+body .win .row { padding-block:8px; }
+body .acts { row-gap:16px; }
+body .pg-hd + .sec { margin-block-start:16px; }

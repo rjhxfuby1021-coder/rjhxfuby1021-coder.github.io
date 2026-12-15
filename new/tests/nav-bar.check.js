@@ -6,7 +6,7 @@ const PAGES = ['/business/', '/business/cases.html', '/creative/', '/retro/', '/
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   for (const [w, h] of [[1440, 900], [360, 740]]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: h } }); const seen = new Set();
+    const ctx = await b.newContext({ viewport: { width: w, height: h } });
     for (const p of PAGES) {
       const page = await ctx.newPage(); const errs = [];
       page.on('pageerror', (e) => errs.push(e.message));
@@ -18,17 +18,12 @@ const PAGES = ['/business/', '/business/cases.html', '/creative/', '/retro/', '/
           links: [...n.querySelectorAll('a')].map((a) => a.getAttribute('href')), tip: !!document.getElementById('pk-nav-tip'),
           old: !!document.querySelector('.style-switch') };
       });
-      const st = p.split("/")[1], first = !seen.has(st); seen.add(st);
       const tme = (r.links || []).some((h) => /t.me/.test(h));
-      const fail = tme || !r.ok || r.old || errs.length || (first ? !r.tip : r.tip);
+      const fail = tme || !r.ok || r.old || errs.length || r.tip || !r.links.some(h => h.startsWith('/scenarios.html?style='));
       if (fail) bad++;
       console.log((fail ? 'FAIL ' : 'ok   ') + w + ' ' + p, fail ? JSON.stringify({ ...r, errs }) : '');
       await page.close();
     }
-    // подсказка один раз: второй заход в тот же стиль — без подсказки
-    const page = await ctx.newPage(); await page.goto(BASE + '/business/'); await page.waitForTimeout(500);
-    const again = await page.evaluate(() => !!document.getElementById('pk-nav-tip'));
-    if (again) { bad++; console.log('FAIL подсказка показалась повторно'); }
     await ctx.close();
   }
   // узкий телефон: содержимое плашки помещается во всех 18 стилях

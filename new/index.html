@@ -163,9 +163,6 @@ a{color:inherit;text-decoration:none}
 .ch-main{background:#0a0a0d;color:#d5ff45}
 .ch-cases{border:1.5px solid #141414}
 .ch-main:hover,.ch-cases:hover{transform:translateY(-2px)}
-.ch-steps{display:flex;gap:8px 24px;flex-wrap:wrap;list-style:none;counter-reset:s;font:500 14px "Manrope";color:#6b675f}
-.ch-steps li{counter-increment:s}
-.ch-steps li::before{content:counter(s) ". ";font-weight:800;color:#141414}
 .ch-tabs{display:flex;gap:8px;margin:28px 0 16px;flex-wrap:wrap}
 .ch-tabs button{cursor:pointer;padding:11px 20px;border-radius:999px;font:700 14px "Manrope";border:1.5px solid #dcd8ce;background:none;color:#141414}
 .ch-tabs button[aria-selected=true]{background:#141414;color:#fff;border-color:#141414}
@@ -183,18 +180,24 @@ a{color:inherit;text-decoration:none}
 @media(max-width:560px){.ch-main,.ch-cases{width:100%}}
 </style>
 <link rel="stylesheet" href="assets/logo.css?v=20261013001751">
+<style>
+.ch-acts a[href="/ai/keys"]{border:0;padding:0 10px}
+.ch-head{gap:clamp(20px,2vw,30px);padding-bottom:22px}
+.grid,.grid2{gap:clamp(14px,2vw,28px)}
+@media(max-width:540px){.ch-acts a{font-size:14px;min-height:44px;padding-inline:14px}.ch-acts{gap:10px}}
+</style>
 </head>
 <body>
 <div class="w">
   <header class="ch-head">
     <div class="ch-who"><span class="pk-logo pk-logo--chooser"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span><div class="hi">техспециалист · беру новые проекты</div></div>
     <h1>Сайты на Tilda, чат-боты, онлайн-школы <span>и дизайн —&nbsp;под&nbsp;ключ</span></h1>
-    <p class="ch-lead">Это <b>один сайт в 18 оформлениях</b>. Кейсы, цены и отзывы везде одинаковые — выберите подачу, которая вам ближе, или смотрите обычную.</p>
+    <p class="ch-lead">Выберите одно из 18 оформлений. Сменить стиль можно внизу любой страницы.</p>
     <div class="ch-acts">
       <a class="ch-main" href="/ai/">Показать сайт →</a>
-      <a class="ch-cases" href="/ai/keys">Сразу к кейсам</a>
+      <a class="ch-cases" href="scenarios.html">Тестовый бот · 8 сценариев</a>
+      <a class="ch-cases" href="/ai/keys">Кейсы →</a>
     </div>
-    <ol class="ch-steps"><li>Выберите стиль</li><li>Смотрите кейсы и цены</li><li>Сменить стиль — в любой момент кнопкой внизу</li></ol>
   </header>
   <div class="ch-tabs" role="tablist" aria-label="Стили сайта">
     <button type="button" role="tab" data-tab="mood" aria-selected="true">По настроению</button>

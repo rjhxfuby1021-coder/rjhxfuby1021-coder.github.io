@@ -1,4 +1,4 @@
-/* Общая панель навигации для всех стилей: «Кейсы · Цены · Написать · Стиль ⇄» + подсказка при первом входе.
+/* Общая панель навигации для всех стилей: «Кейсы · Цены · Демо-бот · Написать · Стиль ⇄».
    Подключается сама: в стилях — через styleSwitch() из data.js, в /ai/ — тегом <script> из src/merge-new.js. */
 (function (root) {
   const STYLES = [
@@ -26,7 +26,7 @@
   const AI_URL = { contact: '/ai/form', home: '/ai/', cases: '/ai/keys', services: '/ai/price', reviews: '/ai/otzivi', blog: '/ai/blog', faq: '/ai/faq' };
   const ST_URL = { contact: 'contact.html', cases: 'cases.html', services: 'services.html', reviews: 'reviews.html', blog: 'blog.html', faq: 'faq.html' };
   // у творческого стиля своя страница заявки — «бриф»
-  const urlFor = (slug, key) => slug === 'ai' ? (AI_URL[key] || '/ai/') : '/' + slug + '/' + (slug === 'creative' && key === 'contact' ? 'brief.html' : (ST_URL[key] || ''));
+  const urlFor = (slug, key) => key === 'bot' ? '/scenarios.html?style=' + slug : slug === 'ai' ? (AI_URL[key] || '/ai/') : '/' + slug + '/' + (slug === 'creative' && key === 'contact' ? 'brief.html' : (ST_URL[key] || ''));
 
   // Кнопки связи («Написать», «Обсудить проект»), которые ведут на t.me/PavelTexSpec, отправляем на страницу связи сайта:
   // сайт t.me блокирует Яндекс Браузер, а заявка с сайта всё равно приходит Павлу в Telegram.
@@ -70,14 +70,13 @@
 #pk-nav #pk-nav-menu a[aria-current]{color:#d5ff45}
 #pk-nav #pk-nav-menu a[aria-current]::after{content:"✓";margin-left:auto}
 #pk-nav #pk-nav-menu .pk-all{margin-top:6px;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 10px 10px;padding-top:12px}
-#pk-nav-tip{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:2147483000;width:min(420px,calc(100vw - 32px));box-sizing:border-box;
- padding:14px 40px 14px 16px;border-radius:16px;background:#d5ff45;color:#0a0a0d;font:500 14px/1.4 Manrope,system-ui,sans-serif;box-shadow:0 12px 40px -12px rgba(0,0,0,.5)}
-#pk-nav-tip button{all:unset;cursor:pointer;position:absolute;top:8px;right:10px;font-size:20px;line-height:1;padding:4px}
+#pk-nav .pk-demo{color:#d5ff45}
+@media(max-width:850px){#pk-nav .pk-demo span,#pk-nav .pk-st b{display:none}}
 @media(max-width:560px){#pk-nav{left:12px;right:12px;transform:none;justify-content:space-between;font-size:13px}
- #pk-nav a,#pk-nav button{padding:10px 8px}#pk-nav .pk-st b{display:none}#pk-nav-menu{width:min(280px,calc(100vw - 24px))}}
-@media print{#pk-nav,#pk-nav-tip{display:none}}`;
+ #pk-nav a,#pk-nav button{padding:13px 5px}#pk-nav{gap:0;left:6px;right:6px}#pk-nav .pk-st span{display:none}#pk-nav .pk-st{font-size:19px;padding:10px 8px}#pk-nav-menu{width:min(280px,calc(100vw - 24px))}}
+@media(max-width:370px){#pk-nav{font-size:12px}#pk-nav>a{padding-inline:3px}}
+@media print{#pk-nav{display:none}}`;
 
-  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* приватный режим */ } } };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   function mount() {
@@ -91,8 +90,9 @@
     const nav = document.createElement('nav');
     nav.id = 'pk-nav'; nav.setAttribute('aria-label', 'Навигация по сайту');
     nav.innerHTML = '<a href="' + urlFor(slug, 'cases') + '">Кейсы</a><a href="' + urlFor(slug, 'services') + '">Цены</a>'
+      + '<a class="pk-demo" href="' + urlFor(slug, 'bot') + '">Тест-бот<span> · 8 сценариев</span></a>'
       + '<a class="pk-go" href="' + urlFor(slug, 'contact') + '">Написать</a>'
-      + '<button type="button" class="pk-st" aria-haspopup="true" aria-expanded="false" aria-controls="pk-nav-menu"><span>Стиль:</span> <b>' + esc(me.name) + '</b> ⇄</button>'
+      + '<button type="button" class="pk-st" aria-label="Сменить стиль" aria-haspopup="true" aria-expanded="false" aria-controls="pk-nav-menu"><span>Стиль:</span> <b>' + esc(me.name) + '</b> ⇄</button>'
       + '<div id="pk-nav-menu" hidden>' + group('mood', 'По настроению') + group('sphere', 'Под вашу сферу') + '<a class="pk-all" href="/">На экран выбора стиля</a></div>';
     document.body.appendChild(nav);
     const btn = nav.querySelector('.pk-st'), menu = nav.querySelector('#pk-nav-menu');
@@ -105,33 +105,19 @@
     const place = () => {
       lift = 0;
       for (const el of document.body.children) {
-        if (el === nav || el.id === 'pk-nav-tip') continue;
+        if (el === nav) continue;
         const cs = getComputedStyle(el); if (cs.position !== 'fixed' || cs.display === 'none') continue;
         const r = el.getBoundingClientRect();
         if (r.bottom >= innerHeight - 2 && r.width > innerWidth * 0.6 && r.height < 120) lift = Math.max(lift, r.height);
       }
       nav.style.bottom = (16 + lift) + 'px';
-      const tip = document.getElementById('pk-nav-tip'); if (tip) tip.style.bottom = (16 + lift + nav.offsetHeight + 12) + 'px';
       document.body.style.paddingBottom = (nav.offsetHeight + 32 + lift) + 'px';
     };
     place(); addEventListener('resize', place); addEventListener('load', place);
     const locked = () => [document.documentElement, document.body].some((el) => el.style.overflow === 'hidden' || getComputedStyle(el).overflow === 'hidden' && el.classList.length && /open|lock|modal/i.test(el.className));
-    const sync = () => { const off = locked(); nav.style.display = off ? 'none' : ''; const t = document.getElementById('pk-nav-tip'); if (t) t.style.display = off ? 'none' : ''; };
+    const sync = () => { const off = locked(); nav.style.display = off ? 'none' : ''; };
     new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
-    // подсказка — один раз на стиль, не на служебных страницах
-    const TIP = 'pk-nav-tip-' + slug;
-    if (!store.get(TIP) && !/404|spasibo|thanks/.test(location.pathname)) {
-      const tip = document.createElement('div');
-      tip.id = 'pk-nav-tip'; tip.setAttribute('role', 'status');
-      tip.innerHTML = 'Вы смотрите мой сайт в оформлении «' + esc(me.name) + '». Кейсы и цены одинаковые во всех стилях — сменить можно здесь ↓'
-        + '<button type="button" aria-label="Закрыть подсказку">×</button>';
-      document.body.appendChild(tip); place();
-      store.set(TIP, '1');
-      const close = () => tip.remove();
-      tip.querySelector('button').addEventListener('click', close);
-      setTimeout(close, 8000);
-    }
   }
   if (typeof document !== 'undefined') {
     guardTelegram();
