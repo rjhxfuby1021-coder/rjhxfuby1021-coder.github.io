@@ -22,7 +22,7 @@ header nav{display:flex;gap:24px}
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;overflow:hidden;position:relative}
 .mega{font:900 clamp(64px,16vw,300px)/.82 var(--d);letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap}
-.mega .ln{display:block;will-change:transform}
+.mega .ln{display:block;width:fit-content;will-change:transform}
 .mega .ln:nth-child(2){color:var(--or);padding-left:8vw}
 .mega .ln:nth-child(3){-webkit-text-stroke:2px var(--ink);color:transparent}
 .swap{display:inline-block;position:relative;overflow:hidden;vertical-align:top;height:.84em}
@@ -102,7 +102,7 @@ footer.f .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;b
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.row,.mega .ln{transform:none!important}}
 </style>
 <link rel="stylesheet" href="../assets/logo.css?v=20261013001751">
-</head>
+<style>.mega{padding-inline:4vw;font-size:min(14vw,270px)}.final .mega{font-size:min(11vw,220px)}</style></head>
 <body>
 <header><div class="w"><a href="#"><span class="pk-logo pk-logo--kinetic"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span></a><nav><a data-page="cases">Кейсы</a><a data-page="price">Цены</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a><a href="#contact">Связь</a></nav></div></header>
 
@@ -184,7 +184,7 @@ const rows=[...document.querySelectorAll('.row')],lns=[...document.querySelector
 let last=scrollY,vel=0;
 function loop(){const y=scrollY;vel+=((y-last)-vel)*.1;last=y;
   rows.forEach(r=>{const v=+r.dataset.v,rect=r.getBoundingClientRect();const p=(innerHeight-rect.top)*.35*v;r.style.transform=`translateX(${-200+p}px) skewX(${Math.max(-12,Math.min(12,-vel*.4*Math.sign(v)))}deg)`});
-  lns.forEach(l=>{const rect=l.getBoundingClientRect();l.style.transform=`translateX(${(rect.top-innerHeight/2)*+l.dataset.x*(innerWidth<600?.5:1)}px)`});
+  lns.forEach(l=>{const rect=l.getBoundingClientRect();const dx=(rect.top-innerHeight/2)*Number(l.dataset.x);const limit=innerWidth*.035;l.style.transform=`translateX(${Math.max(-limit,Math.min(limit,dx))}px)`});
   requestAnimationFrame(loop)}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)loop();
 /* счётчики */

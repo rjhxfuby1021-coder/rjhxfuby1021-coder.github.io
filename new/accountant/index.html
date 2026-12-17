@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сайты и автоматизация для бухгалтеров — Павел Корчагин</title>
+<title>Таблица — Павел Корчагин</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 </head>
 <body>
 <div class="ribbon">
-  <div class="t"><span class="pk-logo pk-logo--accountant"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span><span class="doc">— автоматизация и сайты для бухгалтеров</span><a class="save" href="#contact">Сохранить заявку</a></div>
+  <div class="t"><span class="pk-logo pk-logo--accountant"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span><span class="doc">— проекты и услуги.xlsx</span><a class="save" href="#contact">Сохранить заявку</a></div>
   <nav class="tabs"><a class="on" href="#home">Главная</a><a href="#calc">Формулы</a><a href="#cases">Кейсы</a><a href="#price">Прайс</a><a href="#rev">Рецензии</a><a data-page="bot">Демо-бот</a></nav>
 </div>
 <div class="fbar"><span class="nm" id="cellName">A1</span><span class="fx">fx</span><span class="fm" id="formula">=<em>ПАВЕЛ</em>(дизайн; сайт; бот; школа; рассылки) → 1 исполнитель</span></div>
@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 <div class="sheet" id="home">
   <div class="ch"></div><div class="ch">A</div><div class="ch">B</div><div class="ch">C</div><div class="ch">D</div><div class="ch x">E</div><div class="ch x">F</div><div class="ch x">G</div><div class="ch x">H</div>
   <div class="rh">1</div><div class="cell sp8 big" data-f="=ЗАГОЛОВОК()">Сайт и автоматизация, которые <em>сходятся до копейки</em></div>
-  <div class="rh">2</div><div class="cell sp6" style="padding:12px 14px;font-size:16.5px" data-f="=ОПИСАНИЕ()">Для бухгалтеров и бухгалтерских компаний: сайт с понятным прайсом, приём заявок без потерь, бот-напоминания клиентам о документах и сроках, учёт в Google Таблицах.</div><div class="cell sp2 m4" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a class="btn" href="#contact">Обсудить</a></div>
+  <div class="rh">2</div><div class="cell sp6" style="padding:12px 14px;font-size:16.5px" data-f="=ОПИСАНИЕ()">Соберу сайт с понятным прайсом. Настрою бота, который примет заявку, запишет её в Google Таблицы и напомнит клиенту о встрече.</div><div class="cell sp2 m4" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a class="btn" href="#contact">Обсудить</a></div>
   <div class="rh">3</div><div class="cell sp8 sec-h">Ключевые показатели</div>
   <div class="rh">4</div><div class="cell sp2 lbl">Завершённых проектов</div><div class="cell sp2 num hl" data-f="=СЧЁТ(проекты)">10+</div><div class="cell sp2 lbl">Отрицательных отзывов</div><div class="cell sp2 num hl" data-f="=СЧЁТЕСЛИ(отзывы;&quot;плохой&quot;)">0</div>
   <div class="rh">5</div><div class="cell sp2 lbl">Заявок за неделю у кафе</div><div class="cell sp2 num hl" data-f="=СУММ(заявки_неделя)">86</div><div class="cell sp2 lbl">Конверсия сайта кафе</div><div class="cell sp2 num hl" data-f="=86/557">15,44%</div>
@@ -131,7 +131,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){document.querySelectorA
 const CS=[['qledger','финансовый продукт'],['sb-referral','статистика в Google Таблице'],['sb-channel','учёт подписчиков в таблице'],['cafe-shop','заказы в CRM']];
 $('caseRow').innerHTML=CS.map(([id,tag])=>{const c=by(id);return `<a class="cell sp2 case m4" ${c.url?`href="${c.url}" target="_blank" rel="noopener"`:'data-page="cases"'} data-f="=КЕЙС(&quot;${c.t.split(' —')[0]}&quot;)"><img class="thumb" src="${c.img}" alt="${c.t}" loading="lazy"><b style="margin-top:8px">${c.t}</b><span>${c.f[0]} — ${c.f[1]}</span><span class="tag">${tag}</span></a>`}).join('');
 /* price rows 19-26 */
-const AP=[['Сайт бухгалтерской компании','от 10 000 ₽','несколько страниц, прайс по услугам'],['Лендинг частного бухгалтера','от 2 000 ₽','услуги, цены, заявка'],['Чат-бот приёма заявок','от 3 000 ₽','квалификация, уведомление, запись в таблицу'],['Бот-напоминания клиентам','от 2 000 ₽','о сроках сдачи и документах'],['ИИ-ассистент по услугам','от 8 000 ₽','ответы по вашей базе знаний 24/7'],['Заявки и оплаты в CRM','от 1 500 ₽','уведомления в Telegram и на почту'],['SEO и Яндекс Метрика','от 2 000 ₽','цели на заявки'],['Поддержка','3–7 тыс ₽/мес','правки, обновления, консультации']];
+const AP=[['Сайт компании','от 10 000 ₽','несколько страниц, прайс по услугам'],['Лендинг специалиста','от 2 000 ₽','услуги, цены, заявка'],['Чат-бот приёма заявок','от 3 000 ₽','квалификация, уведомление, запись в таблицу'],['Бот-напоминания клиентам','от 2 000 ₽','о сроках сдачи и документах'],['ИИ-ассистент по услугам','от 8 000 ₽','ответы по вашей базе знаний 24/7'],['Заявки и оплаты в CRM','от 1 500 ₽','уведомления в Telegram и на почту'],['SEO и Яндекс Метрика','от 2 000 ₽','цели на заявки'],['Поддержка','3–7 тыс ₽/мес','правки, обновления, консультации']];
 $('priceRows').innerHTML=AP.map(([a,b,c],i)=>`<div class="rh">${19+i}</div><div class="cell sp3 m4" style="font-weight:600">${a}</div><div class="cell sp3 lbl x">${c}</div><div class="cell sp2 m4" style="text-align:right;font:700 16px var(--m);color:var(--xl)">${b}</div>`).join('');
 $('revRows').innerHTML=D.reviews.map((r,i)=>`<div class="rh">${28+i}</div><div class="cell sp2 m4" style="font-weight:700">${r.who}<div class="lbl">${r.role}</div></div><div class="cell sp6 m4" style="font-size:14.5px">${r.text}</div>`).join('');
 /* формула выбранной ячейки */

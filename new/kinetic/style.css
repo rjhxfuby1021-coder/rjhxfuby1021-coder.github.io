@@ -79,3 +79,5 @@ main{padding-top:70px}
 
 /* на телефоне «инвертирующая» шапка накладывалась на текст — делаем сплошную */
 @media(max-width:760px){.site-hd{mix-blend-mode:normal;background:var(--bg);color:var(--ink);border-bottom:2px solid var(--ink)}}
+body[data-page="post"] .pg-title{white-space:normal;font-size:clamp(28px,5.1vw,84px);line-height:1.04;overflow-wrap:anywhere}
+.big-num{font-size:clamp(76px,22vw,330px)}

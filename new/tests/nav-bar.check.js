@@ -26,7 +26,7 @@ const PAGES = ['/business/', '/business/cases.html', '/creative/', '/retro/', '/
     }
     await ctx.close();
   }
-  // узкий телефон: содержимое плашки помещается во всех 18 стилях
+  // узкий телефон: содержимое плашки помещается во всех 12 стилях
   const N = require('../assets/nav-bar.js');
   const narrow = await b.newContext({ viewport: { width: 320, height: 640 } });
   for (const st of N.STYLES) {
@@ -49,7 +49,7 @@ const PAGES = ['/business/', '/business/cases.html', '/creative/', '/retro/', '/
   await narrow.close();
   // ссылки Telegram: «Telegram …» остаются в Telegram, кнопки связи без слова Telegram ведут на страницу связи
   const tc = await b.newContext({ viewport: { width: 1280, height: 800 } }); let stats = { tg: 0, contact: 0 };
-  for (const pg of ['/', '/ai/', '/ai/form', '/business/', '/business/contact.html', '/bold/', '/creative/', '/terminal/', '/cafe/']) {
+  for (const pg of ['/', '/ai/', '/ai/form', '/business/', '/business/contact.html', '/bold/', '/creative/', '/terminal/', '/accountant/']) {
     const tp = await tc.newPage();
     await tp.goto(BASE + pg, { waitUntil: 'domcontentloaded', timeout: 60000 }); await tp.waitForTimeout(1200);
     const res = await tp.evaluate(() => [...document.querySelectorAll('a[href]')].filter((a) => /t\.me\/paveltexspec/i.test(a.href)).map((a) => {

@@ -35,13 +35,15 @@ module.exports = function mergeNew(root) {
   const NAVV = require('crypto').createHash('md5').update(fs.readFileSync(path.join(NEW, 'assets/nav-bar.js'))).digest('hex').slice(0, 8);
   const spacing = fs.readFileSync(path.join(NEW, 'assets/spacing.css'), 'utf8');
   const layout = '<link rel="stylesheet" href="/assets/spacing.css?v=' + require('crypto').createHash('md5').update(spacing).digest('hex').slice(0,8) + '">';
+  const typography = '<script defer src="/assets/typography.js?v=' + require('crypto').createHash('md5').update(fs.readFileSync(path.join(NEW,'assets/typography.js'))).digest('hex').slice(0,8) + '"></script>';
   const SWITCH = '<script src="/assets/nav-bar.js?v=' + NAVV + '" defer></script>';
 
   for (const rel of oldPages) {
     const src = path.join(SITE, rel), dst = path.join(AI, rel);
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     let html = rewrite(fs.readFileSync(src, 'utf8'));
-    if (!/404|spasibo/.test(rel)) html = html.replace('</head>', layout + '</head>').replace('</body>', SWITCH + '</body>');
+    html = html.replace('</head>', layout + typography + '</head>');
+    if (!/404|spasibo/.test(rel)) html = html.replace('</body>', SWITCH + '</body>');
     fs.writeFileSync(dst, html);
   }
 
@@ -72,7 +74,7 @@ module.exports = function mergeNew(root) {
         // SEO: в поиске — экран выбора и нынешний сайт (/ai/). Страницы стилей — витрина для людей:
         // не индексируются (иначе 17 похожих версий одних кейсов и цен конкурируют между собой), но ссылки по ним учитываются.
         const isChooser = from === NEW && f === 'index.html';
-        if (!isChooser) html = html.replace('</head>', layout + '</head>')
+        html = html.replace('</head>', layout + typography + '</head>')
           .replace(/assets\/data\.js\?v=[^"]+/g, url => url + '-' + NAVV);
         if (isChooser) html = html.replace(/<title>[^<]*<\/title>/, '<title>Павел Корчагин — сайты на Tilda, чат-боты Salebot, онлайн-школы GetCourse</title>')
           .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="Технический специалист: дизайн в Figma, сайты на Tilda и Zero Block, чат-боты Salebot с ИИ, онлайн-школы GetCourse, вебинары и рассылки — в одной системе. Выберите удобный стиль сайта: кейсы, цены и отзывы везде настоящие.">')

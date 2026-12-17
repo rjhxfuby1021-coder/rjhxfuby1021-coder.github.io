@@ -5,8 +5,7 @@
     ['ai', 'ИИшный', 'mood'], ['business', 'Деловой', 'mood'], ['creative', 'Творческий', 'mood'], ['bold', 'Дерзкий', 'mood'],
     ['premium', 'Премиальный', 'mood'], ['bento', 'Технологичный', 'mood'], ['retro', 'Ностальгия', 'mood'], ['glass', 'Современный', 'mood'],
     ['terminal', 'Технарь', 'mood'], ['friendly', 'Дружелюбный', 'mood'], ['kinetic', 'Экспериментальный', 'mood'],
-    ['cafe', 'Для кафе', 'sphere'], ['auto', 'Для автосервисов', 'sphere'], ['medical', 'Для медицины', 'sphere'], ['expert', 'Для экспертов', 'sphere'],
-    ['lawyer', 'Для юристов', 'sphere'], ['accountant', 'Для бухгалтеров', 'sphere'], ['it', 'Для айтишников', 'sphere']
+    ['accountant', 'Таблица', 'mood']
   ].map(([slug, name, group]) => ({ slug, name, group }));
   const SLUGS = STYLES.map((s) => s.slug);
 
@@ -93,7 +92,7 @@
       + '<a class="pk-demo" href="' + urlFor(slug, 'bot') + '">Тест-бот<span> · 8 сценариев</span></a>'
       + '<a class="pk-go" href="' + urlFor(slug, 'contact') + '">Написать</a>'
       + '<button type="button" class="pk-st" aria-label="Сменить стиль" aria-haspopup="true" aria-expanded="false" aria-controls="pk-nav-menu"><span>Стиль:</span> <b>' + esc(me.name) + '</b> ⇄</button>'
-      + '<div id="pk-nav-menu" hidden>' + group('mood', 'По настроению') + group('sphere', 'Под вашу сферу') + '<a class="pk-all" href="/">На экран выбора стиля</a></div>';
+      + '<div id="pk-nav-menu" hidden>' + group('mood', 'По настроению') + '<a class="pk-all" href="/">На экран выбора стиля</a></div>';
     document.body.appendChild(nav);
     const btn = nav.querySelector('.pk-st'), menu = nav.querySelector('#pk-nav-menu');
     const toggle = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) (menu.querySelector('[aria-current]') || menu.querySelector('a')).focus(); };

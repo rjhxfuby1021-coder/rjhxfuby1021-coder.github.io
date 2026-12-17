@@ -3,10 +3,10 @@ const PG = document.body.dataset.page || '';
 const FX = { cases: '=ФИЛЬТР(Проекты; Направление)', case: '=ОТЧЁТ(Проект)', services: '=ВПР(Услуга; Прайс; 3)', service: '=СУММЕСЛИ(Прайс; Направление)', reviews: '=СЧЁТЕСЛИ(Отзывы; "плохой") → 0',
   faq: '=ЕСЛИОШИБКА(Ответ; Ассистент)', about: '=СВЕДЕНИЯ(Исполнитель)', blog: '=СПИСОК(Статьи)', post: '=ТЕКСТ(Статья)', bonus: '=ОПЛАТА * 10%', contact: '=ЗАЯВКА(Имя; Контакт)', thanks: '=ИСТИНА()', privacy: '=ПОЛИТИКА()', nf: '#ССЫЛКА!' };
 ENGINE({
-  name: 'для бухгалтеров',
+  name: 'Таблица',
   featured: ['qledger', 'sb-referral', 'sb-channel', 'pro-technik', 'yurdirect', 'maxfit', 'sb-portfolio-ai'],
   switchLabel: '=СТИЛЬ()',
-  header: (nav, H) => `<header class="ribbon"><div class="rb-top"><a href="${H.P.home}">${LOGO('accountant')}</a><span class="doc">— автоматизация и сайты для бухгалтеров</span><a class="save" href="${H.P.contact}">Сохранить заявку</a></div>
+  header: (nav, H) => `<header class="ribbon"><div class="rb-top"><a href="${H.P.home}">${LOGO('accountant')}</a><span class="doc">— проекты и услуги.xlsx</span><a class="save" href="${H.P.contact}">Сохранить заявку</a></div>
     <nav class="rb-tabs" aria-label="Разделы"><a href="${H.P.home}">Главная</a>${nav.map((n) => `<a href="${n.h}" class="${n.on ? 'on' : ''}">${n.t}</a>`).join('')}</nav>
     <div class="fbar"><span class="nm">A1</span><span class="fx">fx</span><span class="fm">${FX[PG] || '=ПАВЕЛ()'}</span></div></header>`,
   footer: (H) => `<footer class="site-ft"><div class="w"><div class="ft-base"><span>© 2026 Павел Корчагин · Троицк (Москва)</span><span><a href="${H.P.privacy}">Политика конфиденциальности</a> · <a href="https://t.me/PavelTexSpec" target="_blank" rel="noopener">Telegram</a></span></div></div></footer>
@@ -33,7 +33,7 @@ ENGINE({
       intro: { salebot: { h: 'Бот, который <b>напомнит клиенту о документах</b>', p: 'Приём заявок, квалификация, напоминания о сроках сдачи отчётности, запись в Google Таблицу — без ручного учёта.' },
         tilda: { h: 'Сайт <b>с прозрачным прайсом</b>', p: 'Услуги и цены без «уточняйте», заявки сразу в CRM и Telegram, цели в Яндекс Метрике.' },
         figma: { h: 'Дизайн <b>без лишних строк</b>', p: 'Понятная структура в Figma, готовая к вёрстке.' },
-        getcourse: { h: 'Онлайн-курсы <b>по учёту</b>', p: 'Обучаете бухгалтеров или предпринимателей? Соберу курс на GetCourse.' },
+        getcourse: { h: 'Онлайн-курсы', p: 'Соберу курс на GetCourse.' },
         webinar: { h: 'Эфиры <b>о налогах и сроках</b>', p: 'Вебинары в Bizon365 и рассылки-напоминания клиентам.' } } },
     reviews: { title: 'Лист «Рецензии»', kicker: 'Лист «Рецензии»', h1: 'Отрицательных: <b>0</b>', lead: 'Тексты заказчиков без правок.', proj: 'Отчёт по проекту', endH: 'Добавим вашу строку?', endP: 'Начнём с созвона.', endBtn: 'Оставить заявку' },
     faq: { title: 'Вопросы', kicker: 'Лист «Вопросы»', h1: 'Ответы <b>на частые вопросы</b>', lead: 'Нет ответа — ассистент посчитает круглосуточно.', aiK: 'Ассистент · 24/7', aiH: 'Спросить ассистента', aiP: 'Знает прайс, сроки и услуги. Сложное передаёт исполнителю.', aiBtn: 'Задать вопрос', aiAlt: 'Или в', endH: 'Остались вопросы?', endP: 'Ответ — в течение рабочего дня.' },

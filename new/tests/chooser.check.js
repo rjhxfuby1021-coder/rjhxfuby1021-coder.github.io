@@ -19,9 +19,9 @@ const { chromium } = require(path.join(process.env.USERPROFILE, '.claude/skills/
     ok(r.moodVisible === 6 && r.sphereVisible === 0, w + ' видно стилей: ' + r.moodVisible + '/' + r.sphereVisible);
     ok(!r.scrollX, w + ' горизонтальная прокрутка');
     if (await p.$('button.ch-more')) {
-      await p.click('button.ch-more'); ok((await p.$$eval('a.c[data-group=mood]', (a) => a.filter((e) => e.getBoundingClientRect().height > 0).length)) === 11, w + ' «Ещё 5» не раскрыло');
-      await p.click('button[data-tab=sphere]'); ok((await p.$$eval('a[data-group=sphere]', (a) => a.filter((e) => e.getBoundingClientRect().height > 0).length)) === 7, w + ' вкладка сфер');
-    } else ok(false, w + ' нет кнопки «Ещё 5 стилей»');
+      await p.click('button.ch-more'); ok((await p.$$eval('a.c[data-group=mood]', (a) => a.filter((e) => e.getBoundingClientRect().height > 0).length)) === 12, w + ' «Ещё 6» не раскрыло');
+      ok(await p.locator('a[href="accountant/"]').isVisible(), 'Таблица');
+    } else ok(false, w + ' нет кнопки «Ещё 6 стилей»');
   }
   await b.close(); console.log(bad ? bad + ' ошибок' : 'всё ок'); process.exit(bad ? 1 : 0);
 })();

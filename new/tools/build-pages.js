@@ -1,11 +1,11 @@
 // Раскладывает стили по папкам: главная -> <style>/index.html, плюс файлы-оболочки внутренних страниц.
 // Запуск: node tools/build-pages.js            (все стили)
-//         node tools/build-pages.js bold auto  (только перечисленные)
+//         node tools/build-pages.js bold accountant  (только перечисленные)
 // Тексты и оформление каждого стиля — в <style>/site.js и <style>/style.css (пишутся вручную).
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..');
 const STYLES = ['business', 'bold', 'premium', 'bento', 'retro', 'glass', 'terminal', 'friendly', 'kinetic',
-  'cafe', 'auto', 'medical', 'expert', 'lawyer', 'accountant', 'it'];
+  'accountant'];
 const PAGES = { cases: 'cases', case: 'case', services: 'services', service: 'service', bot: 'bot', reviews: 'reviews', faq: 'faq', about: 'about',
   blog: 'blog', post: 'post', bonus: 'bonus', contact: 'contact', thanks: 'thanks', privacy: 'privacy', '404': 'nf' };
 const only = process.argv.slice(2);

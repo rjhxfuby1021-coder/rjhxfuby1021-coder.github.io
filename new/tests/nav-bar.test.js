@@ -2,10 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert');
 const N = require('../assets/nav-bar.js');
 
-test('18 стилей, ИИшный первый', () => {
-  assert.strictEqual(N.STYLES.length, 18);
+test('12 стилей, ИИшный первый', () => {
+  assert.strictEqual(N.STYLES.length, 12);
   assert.strictEqual(N.STYLES[0].slug, 'ai');
-  assert.strictEqual(N.STYLES.filter((s) => s.group === 'sphere').length, 7);
+  assert.strictEqual(N.STYLES.filter((s) => s.group === 'mood').length, 12);
 });
 test('currentStyle', () => {
   assert.strictEqual(N.currentStyle('/business/cases.html'), 'business');
