@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const N = require('../assets/nav-bar.js');
 
-test('12 стилей, ИИшный первый', () => {
+test('12 стилей, Классический первый', () => {
   assert.strictEqual(N.STYLES.length, 12);
   assert.strictEqual(N.STYLES[0].slug, 'ai');
   assert.strictEqual(N.STYLES.filter((s) => s.group === 'mood').length, 12);

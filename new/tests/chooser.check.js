@@ -5,7 +5,7 @@ const { chromium } = require(path.join(process.env.USERPROFILE, '.claude/skills/
   const b = await chromium.launch(); let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } };
   for (const [w, h] of [[1440, 900], [360, 740]]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage();
-    await p.goto((process.env.BASE || 'http://localhost:5183') + '/', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(800);
+    await p.goto((process.env.BASE || 'http://localhost:5183') + '/styles.html', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(800);
     const r = await p.evaluate(() => {
       const vis = (el) => el && el.getBoundingClientRect().height > 0 && getComputedStyle(el).visibility !== 'hidden';
       const main = document.querySelector('a.ch-main'), cases = document.querySelector('a.ch-cases');
@@ -14,8 +14,8 @@ const { chromium } = require(path.join(process.env.USERPROFILE, '.claude/skills/
         sphereVisible: [...document.querySelectorAll('a[data-group=sphere]')].filter(vis).length, scrollX: document.documentElement.scrollWidth > innerWidth };
     });
     ok(/один сайт/i.test(await p.textContent('body')), w + ' нет объяснения «один сайт»');
-    ok(r.main === '/ai/' && r.mainTop < h, w + ' кнопка «Показать сайт» не на первом экране: ' + JSON.stringify(r));
-    ok(r.cases === '/ai/keys', w + ' нет «Сразу к кейсам»');
+    ok(r.main === '/' && r.mainTop < h, w + ' кнопка «Показать сайт» не на первом экране: ' + JSON.stringify(r));
+    ok(r.cases === '/portfolio/', w + ' нет «Сразу к кейсам»');
     ok(r.moodVisible === 6 && r.sphereVisible === 0, w + ' видно стилей: ' + r.moodVisible + '/' + r.sphereVisible);
     ok(!r.scrollX, w + ' горизонтальная прокрутка');
     if (await p.$('button.ch-more')) {

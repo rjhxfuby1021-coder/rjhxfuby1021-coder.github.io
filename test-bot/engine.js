@@ -148,6 +148,12 @@ function createEngine({ api, cfg, botUsername, store, users, timers, referral, d
       await api.sendMessage(chatId, text, { reply_markup: mk });
     }
 
+    if (cfg.onScenario && /_(intro|exit)$/.test(id)) {
+      const start = id.replace(/_exit$/, '_intro');
+      const code = Object.keys(SCENARIO_LINKS).find(key => SCENARIO_LINKS[key] === start);
+      if (code) cfg.onScenario(code, id.endsWith('_exit'));
+    }
+
     // уведомление владельцу бота (по-настоящему — только заявка из «Хочу такого бота»)
     if (b.notify && cfg.ADMIN_CHAT_ID) {
       await api.sendMessage(cfg.ADMIN_CHAT_ID, fill(b.notify(v, ctx), v))

@@ -2,7 +2,7 @@
    Подключается сама: в стилях — через styleSwitch() из data.js, в /ai/ — тегом <script> из src/merge-new.js. */
 (function (root) {
   const STYLES = [
-    ['ai', 'ИИшный', 'mood'], ['business', 'Деловой', 'mood'], ['creative', 'Творческий', 'mood'], ['bold', 'Дерзкий', 'mood'],
+    ['ai', 'Классический', 'mood'], ['business', 'Деловой', 'mood'], ['creative', 'Творческий', 'mood'], ['bold', 'Дерзкий', 'mood'],
     ['premium', 'Премиальный', 'mood'], ['bento', 'Технологичный', 'mood'], ['retro', 'Ностальгия', 'mood'], ['glass', 'Современный', 'mood'],
     ['terminal', 'Технарь', 'mood'], ['friendly', 'Дружелюбный', 'mood'], ['kinetic', 'Экспериментальный', 'mood'],
     ['accountant', 'Таблица', 'mood']
@@ -92,7 +92,7 @@
       + '<a class="pk-demo" href="' + urlFor(slug, 'bot') + '">Тест-бот<span> · 8 сценариев</span></a>'
       + '<a class="pk-go" href="' + urlFor(slug, 'contact') + '">Написать</a>'
       + '<button type="button" class="pk-st" aria-label="Сменить стиль" aria-haspopup="true" aria-expanded="false" aria-controls="pk-nav-menu"><span>Стиль:</span> <b>' + esc(me.name) + '</b> ⇄</button>'
-      + '<div id="pk-nav-menu" hidden>' + group('mood', 'По настроению') + '<a class="pk-all" href="/">На экран выбора стиля</a></div>';
+      + '<div id="pk-nav-menu" hidden>' + group('mood', 'По настроению') + '<a class="pk-all" href="/">Основной сайт</a><a class="pk-all" href="/styles.html">На экран выбора стиля</a></div>';
     document.body.appendChild(nav);
     const btn = nav.querySelector('.pk-st'), menu = nav.querySelector('#pk-nav-menu');
     const toggle = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) (menu.querySelector('[aria-current]') || menu.querySelector('a')).focus(); };

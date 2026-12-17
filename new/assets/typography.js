@@ -1,6 +1,6 @@
 /* Keep short Russian words with the next word, including dynamically rendered cards. */
 (() => {
-  const skip = 'script,style,svg,pre,code,textarea,select,[contenteditable],[aria-hidden=true],#pk-nav';
+  const skip = 'script,style,svg,pre,code,textarea,select,button[data-code],[contenteditable],[aria-hidden=true],#pk-nav';
   const short = /(^|[\s(«])([авикосуя]) +(?=[а-яёa-z0-9«])/giu;
   function fix(node) {
     if (!node.parentElement || node.parentElement.closest(skip)) return;

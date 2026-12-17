@@ -90,7 +90,13 @@ module.exports = function mergeNew(root) {
   // ---------- 4. карта сайта ----------
   // в карте сайта — только то, что индексируется: экран выбора и нынешний сайт в /ai/
   const STYLES = fs.readdirSync(NEW).filter((d) => fs.existsSync(path.join(NEW, d, 'index.html')) && d !== 'tools');
-  const urls = ['/'];
+  const chooser = fs.readFileSync(path.join(SITE,'index.html'),'utf8')
+    .replace(/<link rel="canonical"[^>]+>/, '<meta name="robots" content="noindex,follow">')
+    .replace('href="/ai/">Показать сайт', 'href="/">На главную')
+    .replace('href="/ai/keys"', 'href="/portfolio/"')
+    .replaceAll('ИИшный', 'Классический').replaceAll('нынешний сайт','тёмная тема');
+  fs.writeFileSync(path.join(SITE,'styles.html'),chooser);
+  const urls = require('./studio')(root, metrika, DOMAIN);
   const oldMap = fs.existsSync(path.join(SITE, 'sitemap.xml')) ? fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8') : '';
   const oldLocs = [...oldMap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, ''))
     .filter((u) => u !== '/spasibo').map((u) => u === '/' ? '/ai/' : '/ai' + u);

@@ -15,6 +15,9 @@ const KEY_LOG = 'pk-botchat-log-v2';
 
 const cfg = {
   WEB: true,
+  onScenario(code, complete) {
+    window.dispatchEvent(new CustomEvent('bot-scenario', { detail: { code, complete } }));
+  },
   ADMIN_CHAT_ID: ADMIN,
   CHANNEL_ID: '',
   CHANNEL_LINK: 'https://t.me/+aq7mXP_tCQ8yNzVi',

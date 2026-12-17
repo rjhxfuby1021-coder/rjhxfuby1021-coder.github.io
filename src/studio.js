@@ -1,0 +1,97 @@
+// Static storefront. Read the same project and price records as the themes.
+const fs = require('fs'), path = require('path'), vm = require('vm');
+module.exports = function studio(root, metrics, domain) {
+  const site = path.join(root,'site'), ctx = {window:{}};
+  const read = name => fs.readFileSync(path.join(site,name),'utf8');
+  vm.runInNewContext(read('assets/content.js'),ctx);
+  const c = ctx.window.CONTENT, images = require('./data/images.json');
+  const bot = read('assets/data.js').match(/window\.DATA\.bot = (\{[\s\S]*?\n\});/)[1];
+  const scenarios = vm.runInNewContext('('+bot+')').scenarios;
+  const esc = s => String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const file = src => (images[src] || src).replace(domain,'');
+  const portrait = '/img/3366-6336-4861-a230-666439386134-noroot.webp';
+  const byId = id => c.cases.find(x=>x.id===id);
+  const featured = ['cafe-shop','maxfit','ekskurpiter','sb-jador','nizhavtovykup','vera-portfolio'];
+  const projects = [...new Set([...featured.map(byId),...c.cases])];
+  const titles = {'cafe-shop':'Кафе «Приятного аппетита»',maxfit:'Школа MAXFIT',ekskurpiter:'Экскурпитер','sb-jador':'Салон «Жадор»',nizhavtovykup:'НижАвтоВыкуп','vera-portfolio':'Портфолио Веры'};
+  const title = x=>esc(titles[x.id]||x.title);
+  const route = x=>'/portfolio/'+x.id+'/';
+  const groups = [
+    ['sites','Сайты на Tilda','Лендинг, сайт компании или магазин с каталогом, оплатой и доставкой.','tilda',['cafe-shop','ekskurpiter','maxfit'],[0,1,2]],
+    ['bots','Чат-боты на Salebot','Запись на услуги, ответы на вопросы и сбор заявок в Telegram.','salebot',['sb-jador','sb-cafe','sb-channel'],[2,10,9]],
+    ['getcourse','Онлайн-школы на GetCourse','От первого урока до выдачи доступа после оплаты. Настрою кабинеты, рассылки и проверку заданий.','getcourse',['pro-technik','sb-course','maxfit'],[0,1,2]],
+    ['design','Дизайн в Figma','Спроектирую структуру, соберу прототип и подготовлю макеты для компьютера и телефона.','figma',['bukh-hero','nova-symphony','figma-webinar'],[0,2,3]],
+    ['automation','Автоматизация продаж','Свяжу сайт, бота, оплату и рассылки. Проверю, куда приходит заявка и что видит клиент на каждом шаге.','salebot',['sb-cafe','sb-course','sb-referral'],[0,11,12]],
+    ['webinars','Вебинары и рассылки','Настрою регистрацию, напоминания, вебинарную комнату и письма после эфира.','webinar',['sb-autowebinar','webinar-landing','sb-course'],[0,1,2]]
+  ];
+  const gallery = xs=>'<div class="works">'+xs.map(x=>`<a class="work" href="${route(x)}" data-kind="${x.dir}"><div><img loading="lazy" src="${file(x.cover)}" alt="${esc(x.type)}"></div><small>${esc(x.type)}</small><h3>${title(x)} ↗</h3></a>`).join('')+'</div>';
+  const label = s=>'<div class="label">'+s+'</div>';
+  const section = (id,name,h,body)=>`<section id="${id}">${label(name)}<h2>${h}</h2>${body}</section>`;
+  const ask = (task,caption='Обсудить задачу')=>`<a class="btn" href="#contact" data-task="${esc(task)}">${caption} <span>↗</span></a>`;
+  const services = groups.map(([slug,name,desc],i)=>`<a class="service" href="/${slug}/"><small>0${i+1}</small><h3>${name}</h3><span>${desc}</span><b>↗</b></a>`).join('');
+  const price = ([slug,name,,dir,,ids])=>{
+    const g=c.price.find(x=>x.id===dir);
+    return '<div class="rates">'+ids.map(i=>{const [n,detail,p,t]=g.items[i];return `<article><h3>${esc(n)}</h3><p>${esc(detail)}${slug==='sites'&&i===0?' Цена зависит от числа блоков, готовности макета и сложности анимации.':''}</p><small>${esc(t)}</small><strong>${esc(p)}</strong>${ask(n,'Уточнить цену')}</article>`}).join('')+'</div>';
+  };
+  const costs = section('prices','Стоимость','Сколько стоит работа',`<p>На цену влияют количество экранов, готовность текстов и число интеграций. Выберите услугу, чтобы сравнить объём работ и сроки.</p>${groups.map((g,i)=>`<details ${i?'':'open'}><summary>${g[1]}</summary>${price(g)}</details>`).join('')}<a class="more" href="/ai/price.html">Полный прайс и отдельные доработки ↗</a>`);
+  const demo = section('demo','Интерактивная демонстрация','Попробуйте бота в деле',`<p>Выберите сценарий и пройдите его как клиент. Оплата учебная, паузы сокращены до нескольких секунд. Используйте вымышленные данные.</p><div class="demo"><div><div class="choices">${scenarios.map(([code,,name,desc])=>`<button type="button" data-code="${code}" data-description="${esc(desc)}" aria-pressed="false">${name}</button>`).join('')}</div><p id="explain">Например, запишитесь в студию красоты и выберите мастера.</p>${ask('Чат-бот','Хочу похожего бота')}</div><div id="botchat-mount"><button class="btn" data-code="booking">Начать онлайн-запись →</button></div></div>`);
+  const quotes = ['vera-portfolio','cafe-shop','maxfit'];
+  const reviews = list=>'<div class="quotes">'+list.map(id=>{const r=c.reviews[quotes.indexOf(id)];return `<figure><blockquote>«${esc(r.text)}»</blockquote><figcaption>${esc(r.name)} · <a href="${route(byId(id))}">${esc(r.project)} ↗</a></figcaption></figure>`}).join('')+'</div>';
+  const proof = `<div class="proof"><div>${label('Кафе «Приятного аппетита»')}<h2>86 заявок за неделю</h2><p>До запуска сайта кафе не принимало заказы онлайн. Я собрал меню с выбором порции, корзину и оформление доставки. Для гостей, которые приходят с телефона, адаптировал весь путь до заказа.</p><div class="stats"><b>557<small>визитов</small></b><b>15,44%<small>заявок к визитам</small></b></div><a href="/portfolio/cafe-shop/">Разобрать проект →</a></div><img loading="lazy" src="${file(byId('cafe-shop').gallery[0].src)}" alt="Карточки блюд в меню кафе"></div>`;
+  const about = `<section id="about" class="about"><img loading="lazy" src="${portrait}" alt="Павел Корчагин"><div>${label('Обо мне · Москва, удалённо')}<h2>Павел Корчагин</h2><p>Я дизайнер и технический специалист. Со мной можно начать с наброска или прийти с готовым макетом. Сам проектирую страницы, собираю их на Tilda и настраиваю то, что происходит после нажатия кнопки.</p><p>Например, для кафе я сделал магазин и бота, а для школы PRO.Техник настроил учебную платформу на GetCourse.</p><a class="more" href="/ai/rezume.html">Опыт и навыки ↗</a></div></section>`;
+  const steps = section('process','Этапы','Как пройдёт проект','<ol>'+['Знакомимся. Обсуждаем задачу, аудиторию и примеры. Уточняем бюджет, этапы оплаты и сроки.','Согласуем структуру. Показываю прототип страницы или схему диалога, собираю замечания.','Собираю проект. Подключаю сервисы и проверяю ключевые действия на компьютере и телефоне.','Запускаем. Обсуждаем передачу доступов, показываю, как пользоваться проектом. Дальнейшую поддержку согласуем отдельно.'].map((s,i)=>'<li><small>0'+(i+1)+'</small><h3>'+s.split('. ')[0]+'</h3>'+s.slice(s.indexOf('. ')+2)+'</li>').join('')+'</ol>');
+  const faq=section('faq','Вопросы','До начала работы',[c.faq[3],c.faq[2],c.faq[5],['Как оплачивать работу и согласовывать правки?','До начала работы обсудим состав проекта, график платежей, количество раундов правок и то, какие доступы понадобятся. Напишите, если у вас есть требования к договору или оплате.'],c.faq[4]].map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join(''));
+
+  const logo = '<a class="brand" href="/"><b>ПК</b>Павел Корчагин</a>';
+  const nav = `<header><div class="wrap">${logo}<nav id="nav"><a href="/portfolio/">Работы</a><a href="/#services">Услуги</a><a href="/#prices">Цены</a><a href="/#about">Обо мне</a><a href="/bots/#demo">Тест-бот</a></nav><a class="pill" href="#contact">Обсудить проект ↗</a><button id="menu" aria-controls="nav" aria-expanded="false">Меню</button></div></header>`;
+  const contact = initial=>`<section id="contact"><div>${label('На связи')}<h2>Что хотите сделать?</h2><p>Опишите задачу в двух словах. В ответ уточню детали и предложу план, сроки и стоимость.</p><a class="more" href="https://t.me/PavelTexSpec">Telegram · @PavelTexSpec ↗</a><br><a href="/creative/brief.html">Заполнить подробный бриф →</a></div>
+  <form><label>Задача<textarea name="task" rows="3" required maxlength="2000" placeholder="Например, хочу принимать заказы на сайте">${esc(initial)}</textarea></label>
+  <label>Telegram или телефон<input name="contact" required maxlength="160" placeholder="@username или +7 …"></label>
+  <label class="agree"><input type="checkbox" required> <span>Согласен на обработку данных согласно <a href="/ai/politica.html" target="_blank">политике конфиденциальности</a></span></label>
+  <button type="submit" class="btn">Получить оценку ↗</button><p role="status"></p></form></section>`;
+  const foot = `<footer>${logo}<a href="/styles.html">Сменить стиль</a><a href="/ai/blog.html">Блог</a><a href="/#faq">Вопросы</a><a href="/ai/politica.html">Конфиденциальность</a></footer><div class="dock"><a href="/portfolio/">Работы</a><a href="#contact">Обсудить проект ↗</a></div>`;
+  const slides = ['cafe-shop','ekskurpiter','vera-portfolio'];
+  const hero = `<div class="hero"><div><div class="person"><img src="${portrait}" alt="">Дизайнер и технический специалист</div>
+  <h1>Создаю сайты<br>и автоматизирую<br><em>продажи</em></h1>
+  <p>Проектирую в Figma, собираю на Tilda, запускаю чат‑ботов и онлайн‑школы. Подключаю оплату и передачу заявок в CRM.</p>
+  <div class="actions">${ask('')}<a href="#works">Смотреть работы ↓</a></div></div>
+  <div class="show"><div class="stage">${slides.map((id,i)=>{const x=byId(id);return `<a href="${route(x)}" ${i?'hidden':''}><span>● ● ●</span><img ${i?'loading="lazy"':'fetchpriority="high"'} alt="${title(x)}" src="${file(x.cover)}"></a>`}).join('')}</div>
+  <div class="controls"><div aria-live="polite">${slides.map((id,i)=>`<a href="${route(byId(id))}" ${i?'hidden':''}><small>0${i+1} / 03 · ${esc(byId(id).type)}</small>${title(byId(id))} ↗</a>`).join('')}</div><button aria-label="Предыдущий проект">←</button><button aria-label="Следующий проект">→</button></div></div></div>`;
+  const home=hero+section('works','Портфолио','Избранные работы',gallery(featured.map(byId))+'<a class="more" href="/portfolio/">Все '+projects.length+' работ →</a>')+proof+section('services','Услуги','Чем могу помочь',services)+demo+costs+about+steps+section('reviews','Отзывы','Слово заказчикам',reviews(quotes))+faq;
+  const urls=[], hash = f=>require('crypto').createHash('sha256').update(read('assets/'+f)).digest('hex').slice(0,10);
+  const botVersion=hash('botchat.js'), typeVersion=hash('typography.js');
+  const css=hash('studio.css'), js=hash('studio.js');
+  const page=(url,name,description,body,initial='',image=file(projects[0].cover))=>{
+    const dir=path.join(site,url);
+    fs.mkdirSync(dir,{recursive:true});
+    const full=esc(name+' — Павел Корчагин');
+    const header = body.includes('id="demo"') ? nav.replace('/bots/#demo','#demo') : nav;
+    fs.writeFileSync(path.join(dir,'index.html'),`<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${full}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${domain+url}">
+<meta property="og:title" content="${full}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${domain+image}"><meta property="og:url" content="${domain+url}"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/studio.css?v=${css}">
+<script defer src="/assets/typography.js?v=${typeVersion}"></script><script defer src="/assets/studio.js?v=${js}"></script>${metrics}</head><body data-bot-version="${botVersion}">${header}<main class="wrap">${body}${contact(initial)}${foot}</main></body></html>`);
+    urls.push(url);
+  };
+  const intro=(k,h,p)=>`<div class="intro">${label(k)}<h1>${esc(h)}</h1><p>${esc(p)}</p></div>`;
+  page('/','Сайты на Tilda, чат-боты и онлайн-школы','Дизайн в Figma, сайты на Tilda, боты Salebot и запуск GetCourse. Работы Павла Корчагина, цены и 8 интерактивных сценариев.',home);
+  page('/portfolio/','Портфолио','Сайты, дизайн, чат-боты и онлайн-школы. Задачи, решения и примеры работ.',intro('Портфолио','Все работы','Выберите направление или откройте проект, чтобы посмотреть задачу и решение.')+'<div class="filters">'+Object.entries({all:'Все',tilda:'Сайты',salebot:'Боты',figma:'Дизайн',getcourse:'Школы'}).map(([id,t])=>'<button data-filter="'+id+'" aria-pressed="'+(id==='all')+'">'+t+'</button>').join('')+'</div>'+gallery(projects));
+  for (const g of groups){
+    const [slug,name,desc,,ids]=g;
+    page('/'+slug+'/',name,desc,intro('Услуги',name,desc)+ask(name)+section('works','Портфолио','Примеры работ',gallery(ids.map(byId)))+(['bots','automation','webinars','getcourse'].includes(slug)?demo:'')+section('prices','Сроки и стоимость','Варианты работы',price(g))+steps+faq,name);
+  }
+  for(const x of projects){
+    const imgs=[...new Set(x.gallery.map(z=>file(z.src)))].filter(s=>s!==file(x.cover));
+    const result=x.id==='cafe-shop'?'За неделю сайт получил 557 визитов и 86 заявок. Отношение заявок к визитам составило 15,44%. Для этого же кафе я собрал чат-бота.':x.result.text;
+    const url=x.url===domain+'/faq'?'/ai/faq.html':x.url;
+    const next=projects[(projects.indexOf(x)+1)%projects.length];
+    page(route(x),x.title,x.lead,`<div class="intro"><a href="/portfolio/">← Все работы</a><small>${esc(x.type)} · ${x.year}</small><h1>${esc(x.title)}</h1><p>${esc(x.lead)}</p>${ask('Хочу похожий проект — '+x.title,'Хочу похожий проект')}</div>
+    <a href="${file(x.cover)}"><img class="cover" src="${file(x.cover)}" alt="${title(x)}"></a>
+    <section class="story"><div>${label('Задача')}<p>${esc(x.task)}</p><small>${esc(x.tools.join(' · '))}</small></div><div>${label('Что я сделал')}<ul>${x.done.map(v=>'<li>'+esc(v)+'</li>').join('')}</ul></div></section>
+    <div class="shots">${imgs.map(s=>`<a href="${s}" target="_blank"><img loading="lazy" src="${s}" alt="Фрагмент проекта — ${title(x)}"></a>`).join('')}</div>
+    ${section('result','Результат',esc(x.result.title),'<p>'+esc(result)+'</p>'+(url?'<a class="more" href="'+esc(url)+'" target="_blank" rel="noopener">Открыть проект ↗</a>':'')+(quotes.includes(x.id)?reviews([x.id]):''))}
+    <a class="more" href="${route(next)}">Дальше · ${title(next)} →</a>`, 'Хочу похожий проект — '+x.title,file(x.cover));
+  }
+  return urls;
+};
