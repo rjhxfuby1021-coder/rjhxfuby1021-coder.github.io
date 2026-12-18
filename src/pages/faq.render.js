@@ -4,7 +4,7 @@ const SITE = 'https://texspeckps.ru/';
 
 const QA = [
   [{ ru: 'Сколько стоит проект под ключ?', en: 'How much does a turnkey project cost?' },
-   { ru: 'Зависит от объёма: сайт-визитка, сложный Zero Block с анимацией и школа на GetCourse стоят по-разному. Актуальные цены по каждому направлению — на странице <a class="pk-link" href="' + SITE + 'price">услуг и цен</a>, там же можно выбрать услугу и сразу отправить заявку.', en: 'It depends on scope: a business-card site, a complex animated Zero Block and a GetCourse school are priced differently. Current prices for every area are on the <a class="pk-link" href="' + SITE + 'price">services & pricing</a> page, where you can pick a service and send a request right away.' }],
+   { ru: 'Опишите задачу, и я уточню объём работ, назову стоимость и сроки.', en: 'Describe your project and I will estimate the cost and timeline.' }],
   [{ ru: 'В какие сроки делаете сайт, бота или школу?', en: 'How long does a website, bot or school take?' },
    { ru: 'Сайт-визитка — от 5–7 рабочих дней, сложный Zero Block с анимацией — от 2–3 недель. Простого бота запускаю за 1–2 дня. Комплекс «сайт + бот + школа» обсуждаем индивидуально после брифа.', en: 'A business-card site takes from 5–7 business days, a complex animated Zero Block from 2–3 weeks. A simple bot launches in 1–2 days. A “website + bot + school” package is scoped individually after the brief.' }],
   [{ ru: 'Можно заказать не всё под ключ, а один этап?', en: 'Can I order a single stage instead of a turnkey project?' },
@@ -32,7 +32,7 @@ module.exports = function render() {
     '<section class="pk-hero pk-dirhero" aria-labelledby="pk-h1"><div class="pk-wrap">' +
       d.tag('p', 'fq.eye', { ru: 'Вопросы и ответы', en: 'Questions & answers' }, 'class="pk-eyebrow pk-reveal"') +
       d.tag('h1', 'fq.h1', { ru: 'Спросите — отвечу сразу', en: 'Ask — get an answer right away' }, 'class="pk-h1 pk-reveal" id="pk-h1" style="--d:1"') +
-      d.tag('p', 'fq.lead', { ru: 'Мой ИИ-ассистент знает всё об услугах, сроках, ценах и проектах и отвечает в любое время суток. Если вопрос нестандартный — он передаст его мне.', en: 'My AI assistant knows everything about services, timelines, prices and projects and replies around the clock. If your question is unusual, it passes it on to me.' }, 'class="pk-lead pk-reveal" style="--d:2"') +
+      d.tag('p', 'fq.lead', { ru: 'Мой ИИ-ассистент знает всё об услугах, сроках и проектах и отвечает в любое время суток. Если вопрос нестандартный — он передаст его мне.', en: 'My AI assistant knows everything about services, timelines, prices and projects and replies around the clock. If your question is unusual, it passes it on to me.' }, 'class="pk-lead pk-reveal" style="--d:2"') +
     '</div></section>' +
     '<section class="pk-section" style="padding-top:0"><div class="pk-wrap">' +
       '<div class="pk-aibox pk-reveal">' +

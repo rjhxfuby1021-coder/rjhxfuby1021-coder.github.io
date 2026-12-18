@@ -43,7 +43,7 @@ else{
   <section class="sec"><div class="w"><article class="prose">${b.body.map(block).join('')}</article></div></section>
   <section class="sec tight"><div class="w" style="max-width:980px">
     <div class="price-note" style="transform:rotate(-.8deg)"><p class="hand" style="font-size:30px;color:var(--ink)">Хотите так же у себя?</p><p style="font-size:17px">Расскажите о задаче — посчитаю стоимость ${SVC[b.service]||'проекта'} под вас и назову сроки до старта.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><a class="pill" href="brief.html?service=${b.service}">Обсудить задачу</a><a class="pill o" href="service.html?s=${b.service}">Цены направления</a></div></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><a class="pill" href="brief.html?service=${b.service}">Обсудить задачу</a><a class="pill o" href="service.html?s=${b.service}">Подробнее об услуге</a></div></div>
     <div class="kick" style="margin-top:60px">Ещё в журнале</div>
     <div class="pager">${others.map(o=>`<a href="post.html?slug=${o.slug}"><small>${E(o.tag.toLowerCase())}</small><b>${E(o.title)}</b></a>`).join('')}</div>
   </div></section>`;

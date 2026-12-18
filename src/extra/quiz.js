@@ -101,12 +101,11 @@ function renderQuiz(d, dir) {
 
   const results = qz.opts.map(([label, idx], i) => {
     const it = group.items[idx];
-    const price = val(it[2]);
     return '<div class="pk-quiz__res" data-result="' + i + '" data-service="' + esc(it[0].ru) + '" hidden>' +
       d.tag('p', 'qz.fit', L('Вам подойдёт', 'Your best fit'), 'class="pk-eyebrow"') +
       d.tag('h3', 'pr.' + dir + '.' + idx + '.n', it[0], 'class="pk-h2 pk-quiz__title"') +
       d.tag('p', 'pr.' + dir + '.' + idx + '.d', it[1], 'class="pk-muted"') +
-      '<p class="pk-quiz__meta"><b>' + (price.ru === price.en ? esc(price.ru) : d.tag('span', 'pr.' + dir + '.' + idx + '.p', price)) + '</b>' +
+      '<p class="pk-quiz__meta">' +
         (it[3] ? d.tag('span', 'pr.' + dir + '.' + idx + '.t', it[3]) : '') + '</p>' +
     '</div>';
   }).join('');
@@ -116,7 +115,7 @@ function renderQuiz(d, dir) {
       '<div class="pk-quiz__head">' +
         d.tag('p', 'qz.eye', L('Подбор за 3 вопроса', 'Find a fit in 3 questions'), 'class="pk-eyebrow"') +
         d.tag('h2', 'qz.h', L('Что вас интересует в этом направлении?', 'What are you looking for in this area?'), 'class="pk-h2" id="qz-h-' + dir + '"') +
-        d.tag('p', 'qz.lead', L('Ответьте на три вопроса — покажу подходящую услугу, цену и сроки. Заявку отправите в один клик.', 'Answer three questions and I’ll show the right service, price and timeline. Send the request in one click.'), 'class="pk-muted"') +
+        d.tag('p', 'qz.lead', L('Ответьте на три вопроса — покажу подходящую услугу и сроки. Заявку отправите в один клик.', 'Answer three questions and I’ll show the right service and timeline. Send the request in one click.'), 'class="pk-muted"') +
       '</div>' +
       '<div class="pk-quiz__body">' +
         step(0, qz.q1, qz.opts.map((o) => o[0]), 'need') +

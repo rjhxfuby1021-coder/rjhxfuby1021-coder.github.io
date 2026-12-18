@@ -161,7 +161,7 @@ footer.f .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <header class="top"><div class="w">
   <a class="brand" href="#"><span class="pk-logo pk-logo--business"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин<small>техспециалист</small></span></span></a>
-  <nav class="menu"><a data-page="cases">Кейсы</a><a data-page="price">Услуги и цены</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a></nav>
+  <nav class="menu"><a data-page="cases">Кейсы</a><a data-page="price">Услуги</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a></nav>
   <a class="cta" href="#contact">Обсудить проект</a>
 </div></header>
 
@@ -169,7 +169,7 @@ footer.f .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="hero" style="padding-bottom:0"><div class="w">
   <div class="hero-row">
     <div class="meta lbl"><span class="dot">Принимаю проекты</span><span>Figma · Tilda · Salebot · GetCourse · Bizon365</span><span>Ответ — в течение рабочего дня</span></div>
-    <h1>Один специалист вместо <b>пяти подрядчиков.</b></h1>
+    <h1>Сайты и автоматизация <b>для бизнеса.</b></h1>
     <p class="sub" id="offer"></p>
     <div class="acts"><a class="cta lg" href="#contact">Обсудить проект →</a><a class="cta lg ghost" href="#cases">Кейсы</a></div>
   </div>
@@ -194,14 +194,14 @@ footer.f .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </div></section>
 
 <section id="price" style="padding-top:0"><div class="w">
-  <div class="sh"><span class="lbl">04 — Услуги и стоимость</span><div style="grid-column:4/11"><h2>Прозрачные условия до старта</h2><p>Готовое ТЗ не нужно: на созвоне задам вопросы о бизнесе и соберу план работ.</p></div></div>
+  <div class="sh"><span class="lbl">04 — Услуги</span><div style="grid-column:4/11"><h2>Прозрачные условия до старта</h2><p>Готовое ТЗ не нужно: на созвоне задам вопросы о бизнесе и соберу план работ.</p></div></div>
   <div class="svc" id="svc" data-rv></div>
   <div class="terms" data-rv>
     <div><b>Сроки</b><span>Сайт-визитка — от 5–7 рабочих дней, сложный Zero Block — от 2–3 недель.</span></div>
-    <div><b>Поддержка</b><span>После запуска — правки и доработки, разово или 3–7 тыс ₽ в месяц.</span></div>
+    <div><b>Поддержка</b><span>После запуска — правки и доработки, по договорённости.</span></div>
     <div class="ref"><b>10% за рекомендацию</b><span>От оплаченной суммы заказа, а при сопровождении — с каждой ежемесячной оплаты.</span></div>
   </div>
-  <a data-page="price" class="lbl" style="display:inline-block;margin-top:28px;border-bottom:1px solid">Полный прайс и калькулятор ↗</a>
+<a class="btn" data-page="form">Обсудить задачу →</a>
 </div></section>
 
 <section style="padding-top:0"><div class="w">
@@ -252,7 +252,7 @@ $('rows').innerHTML=D.all.map((c,i)=>`<div class="row" data-cat="${c.cat}"><span
 <img class="pv" src="${c.img}" alt="" loading="lazy"></div>`).join('');
 $('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));limit(b.dataset.f)};
 function limit(f){let n=0;document.querySelectorAll('.row').forEach(r=>{const ok=f==='all'||r.dataset.cat===f;r.classList.toggle('hide',!(ok&&n<8));if(ok)n++})}limit('all');
-$('svc').innerHTML=D.services.map(([h,p,b])=>`<div><h4>${h}</h4><p>${p}</p><b>${b}</b></div>`).join('');
+$('svc').innerHTML=D.services.map(([h,p,b])=>`<div><h4>${h}</h4><p>${p}</p></div>`).join('');
 $('steps').innerHTML=D.steps.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 $('revs').innerHTML=D.reviews.map(r=>`<article><p>«${r.text}»</p><footer><b>${r.who}</b>${r.role}</footer></article>`).join('');
 $('about').textContent=D.about;

@@ -156,9 +156,9 @@ footer.f .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-rv]{opacity:1;transform:none}.hero h1 .r span{transform:none}}
 </style>
 <link rel="stylesheet" href="../assets/logo.css?v=20261013001751">
-</head>
+<style>.hero{height:auto;min-height:0}.hero .w{height:auto;min-height:85svh;padding-block:140px 110px;justify-content:center}.hero h1{max-width:14ch;line-height:1.04}.hero h1 .r span{animation-duration:.6s}@media(max-width:850px){.hero .w{min-height:0;padding-block:115px 82px}.wall.lit{opacity:.12}}</style></head>
 <body>
-<header id="hd"><div class="w"><a class="logo" href="#"><span class="pk-logo pk-logo--premium"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span></a><nav><a data-page="cases">Кейсы</a><a data-page="price">Услуги и цены</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a><a href="#contact">Связаться</a></nav></div></header>
+<header id="hd"><div class="w"><a class="logo" href="#"><span class="pk-logo pk-logo--premium"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span></a><nav><a data-page="cases">Кейсы</a><a data-page="price">Услуги</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a><a href="#contact">Связаться</a></nav></div></header>
 
 <main>
 <div class="hero" id="hero">
@@ -166,7 +166,7 @@ footer.f .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wall lit" id="wallLit" aria-hidden="true"></div>
   <div class="w">
     <span class="cap">Дизайн · разработка · автоматизация</span>
-    <h1 style="margin-top:26px"><span class="r"><span>Цифровой образ</span></span><span class="r"><span><i>уровня</i> вашего</span></span><span class="r"><span>дела</span></span></h1>
+    <h1 style="margin-top:26px"><span class="r"><span>Сайты</span></span><span class="r"><span><i>и боты</i></span></span><span class="r"><span>для бизнеса</span></span></h1>
     <div class="bot"><p>Сайты, чат-боты и онлайн-школы, собранные одной рукой — от первого эскиза до безупречного пути к оплате.</p><span class="hint">Проведите курсором — <b>всё это делаю я</b></span></div>
   </div>
 </div>
@@ -180,7 +180,7 @@ footer.f .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section id="services" style="padding-top:0"><div class="w">
   <div class="sh"><span class="cap">Услуги</span><div><h2>Полный цикл — <i>или один этап</i></h2><p>Готовое техническое задание не требуется: детали обсудим на созвоне, план работ я подготовлю сам.</p></div></div>
   <div class="svc" id="svc" data-rv></div>
-  <a class="ln" style="margin-top:36px;color:var(--gold)" data-page="price">Услуги и цены подробно</a>
+  <a class="ln" style="margin-top:36px;color:var(--gold)" data-page="price">Подробнее об услугах</a>
 </div></section>
 
 <section style="padding-top:0"><div class="w">
@@ -209,7 +209,7 @@ footer.f .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="steps" id="steps" data-rv></div>
   <div class="terms" data-rv>
     <div><b>Сроки</b><span>Сайт-визитка — от 5–7 рабочих дней. Сложный Zero Block с анимацией — от 2–3 недель.</span></div>
-    <div><b>Сопровождение</b><span>Поддержка после запуска — от 3 до 7 тысяч рублей в месяц.</span></div>
+    <div><b>Сопровождение</b><span>Поддержка после запуска — по договорённости.</span></div>
     <div><b>Рекомендации</b><span>10% от оплаченной суммы заказа тому, кто меня порекомендовал.</span></div>
   </div>
 </div></section>
@@ -255,7 +255,7 @@ const m=$('mani');m.innerHTML=m.textContent.split(' ').map(w=>`<span class="word
 const words=[...m.querySelectorAll('.word')];
 addEventListener('scroll',()=>{const r=m.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n))},{passive:true});
 $('figs').innerHTML=D.stats.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-$('svc').innerHTML=D.services.map(([h,p,b],i)=>`<a data-page="price"><span class="n">0${i+1}</span><h4>${h}</h4><p>${p}</p><b>${b}</b></a>`).join('');
+$('svc').innerHTML=D.services.map(([h,p,b],i)=>`<a data-page="price"><span class="n">0${i+1}</span><h4>${h}</h4><p>${p}</p></a>`).join('');
 $('fImg').src=D.cases[0].img;
 $('fNums').innerHTML=D.feature.nums.slice(0,4).map(([b,s])=>`<div><dt>${b}</dt><dd>${s}</dd></div>`).join('');
 $('fQ').innerHTML=`«${D.feature.review.text}»<small>${D.feature.review.who} — ${D.feature.review.role}</small>`;

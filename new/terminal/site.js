@@ -3,11 +3,11 @@ ENGINE({
   name: 'технарь',
   switchLabel: '$ cd ../styles',
   header: (nav, H) => `<header class="site-hd"><div class="w"><a class="logo" href="${H.P.home}">${LOGO('terminal')}</a>
-    <nav aria-label="Разделы">${nav.map((n) => `<a href="${n.h}" class="${n.on ? 'on' : ''}">./${({ cases: 'cases', services: 'price', bot: 'bot', reviews: 'reviews', blog: 'blog', about: 'whoami', faq: 'faq' })[n.k]}</a>`).join('')}</nav>
+    <nav aria-label="Разделы">${nav.map((n) => `<a href="${n.h}" class="${n.on ? 'on' : ''}">./${({ cases: 'cases', services: 'services', bot: 'bot', reviews: 'reviews', blog: 'blog', about: 'whoami', faq: 'faq' })[n.k]}</a>`).join('')}</nav>
     <a class="btn btn-1 hd-cta" href="${H.P.contact}">$ brief</a><button class="burger" data-burger aria-expanded="false" aria-controls="mnav">menu</button></div>
     <div class="mnav" id="mnav">${nav.map((n) => `<a href="${n.h}">./${n.k}</a>`).join('')}<a href="${H.P.contact}">./brief</a></div></header>`,
   footer: (H) => `<footer class="site-ft"><div class="w"><pre class="ft-pre"><span class="c"># sitemap</span>
-<a href="${H.P.cases}">./cases</a>      <a href="${H.P.services}">./price</a>      <a href="${H.P.reviews}">./reviews</a>     <a href="${H.P.blog}">./blog</a>
+<a href="${H.P.cases}">./cases</a>      <a href="${H.P.services}">./services</a>      <a href="${H.P.reviews}">./reviews</a>     <a href="${H.P.blog}">./blog</a>
 <a href="${H.P.about}">./whoami</a>     <a href="${H.P.faq}">./faq</a>        <a href="${H.P.bonus}">./referral</a>    <a href="${H.P.contact}">./brief</a>
 <a href="https://t.me/PavelTexSpec" target="_blank" rel="noopener">telegram</a>     <a href="${H.P.privacy}">./privacy</a></pre>
     <div class="ft-base"><span>© 2026 Павел Корчагин · Троицк, Москва</span><span>exit code 0</span></div></div></footer>`,
@@ -33,7 +33,7 @@ ENGINE({
       intro: { salebot: { h: '$ man chat-bots', p: '# Salebot + ИИ: воронки, приём заявок, онлайн-запись, платные каналы. работает 24/7 без деплоя по выходным.' }, tilda: { h: '$ man sites', p: '# Tilda + Zero Block + HTML/CSS/JS там, где конструктор упирается в потолок. SEO и аналитика из коробки.' },
         figma: { h: '$ man design', p: '# прототип, ui и дизайн-система в Figma. решения — до вёрстки, где они дешевле.' }, getcourse: { h: '$ man getcourse', p: '# курсы, процессы, автоматизации, оплаты. новый поток — по шаблону.' }, webinar: { h: '$ man webinars', p: '# Bizon365, бот-напоминалка, цепочки писем.' } } },
     reviews: { title: 'reviews', kicker: '// reviews.log', h1: '$ tail -f reviews.log', lead: '# INFO: отрицательных записей — 0. тексты без правок.', proj: 'project →', endH: '$ echo "ваш отзыв" >> reviews.log', endP: '# начнём с короткого созвона', endBtn: '$ brief --send' },
-    faq: { title: 'faq', kicker: '// faq.md', h1: '$ man faq', lead: '# нет ответа — спросите ассистента, он не спит', aiK: '// ai-assistant · online', aiH: '$ ask --assistant', aiP: '# знает услуги, сроки и цены. сложное — форвардит мне.', aiBtn: '$ ask', aiAlt: '# или напрямую:', endH: '$ ping pavel', endP: '# отвечаю в течение рабочего дня' },
+    faq: { title: 'faq', kicker: '// faq.md', h1: '$ man faq', lead: '# нет ответа — спросите ассистента, он не спит', aiK: '// ai-assistant · online', aiH: '$ ask --assistant', aiP: '# знает услуги, сроки и проекты. сложное — форвардит мне.', aiBtn: '$ ask', aiAlt: '# или напрямую:', endH: '$ ping pavel', endP: '# отвечаю в течение рабочего дня' },
     about: { title: 'whoami', kicker: '// resume.md', h1: '$ whoami', text: ['Павел Корчагин, 31. Родом из Брянска, живу в Троицке (Москва). remote.', 'stack: Figma · Tilda · Zero Block · Salebot · GetCourse · Bizon365 · HTML/CSS/JS', '# беру сложные задачи и отвечаю за весь результат, а не за свой кусок.'],
       factsH: '// facts', traitsH: '// traits', eduH: '// education', specK: '// modules', specH: '## направления', skillsH: '// skills', hh: '$ open hh.ru ↗', ctaH: '$ ./start-project.sh', ctaP: '# созвон 20 минут' },
     blog: { title: 'blog', kicker: '// posts', h1: '$ ls ./blog', lead: '# сколько стоит бот, как устроен лендинг, как ИИ разгружает салон', read: 'min', endH: '$ suggest --topic', endP: '# лучшие вопросы становятся постами', endBtn: '$ suggest' },

@@ -17,8 +17,8 @@ const SERVICES = [
   {
     slug: 'uslugi/chat-boty-salebot', dir: 'salebot', cases: ['sb-jador', 'sb-cafe', 'sb-channel'],
     name: 'Чат-боты на Salebot',
-    title: 'Создание чат-бота в Telegram на Salebot — цены и сроки',
-    desc: 'Разработка чат-ботов на Salebot: воронки продаж, сбор заявок, ИИ-ассистенты, онлайн-запись и платные каналы. Цены от 2 000 ₽, запуск от 1 дня.',
+    title: 'Создание чат-бота в Telegram на Salebot — примеры и сроки',
+    desc: 'Разработка чат-ботов на Salebot: воронки продаж, сбор заявок, ИИ-ассистенты, онлайн-запись и платные каналы. Обсудим вашу задачу и сроки.',
     eye: L('Чат-боты · Salebot · Telegram', 'Chatbots · Salebot · Telegram'),
     h1: L('Создание чат-бота в Telegram на Salebot', 'Telegram chatbot development on Salebot'),
     lead: L('Бот, который отвечает клиентам, собирает заявки, записывает и продаёт — круглосуточно, пока вы заняты делом. Настраиваю сценарий, интеграции и ИИ под вашу задачу.',
@@ -180,6 +180,7 @@ const STEPS = [
 ];
 
 function renderService(s, cases) {
+  s = {...s,faq:s.faq.filter(([,a])=>!a.ru.includes('₽'))};
   const d = new Dict();
   const group = GROUPS.find((g) => g.id === s.dir);
   const k = 'sv.';
@@ -191,12 +192,11 @@ function renderService(s, cases) {
 
   const items = group.items.map((it, j) => {
     const [name, desc, price, time] = it;
-    const p = val(price);
+
     const pk = 'pr.' + group.id + '.' + j;
     return '<li class="pk-pitem">' +
       '<div class="pk-pitem__main">' + d.tag('h3', pk + '.n', name, 'class="pk-h3"') + d.tag('p', pk + '.d', desc) + '</div>' +
       '<div class="pk-pitem__side">' +
-        (p.ru === p.en ? '<p class="pk-pitem__price">' + esc(p.ru) + '</p>' : d.tag('p', pk + '.p', p, 'class="pk-pitem__price"')) +
         (time ? '<p class="pk-pitem__time">' + CLOCK + d.tag('span', pk + '.t', time) + '</p>' : '') +
         '<a class="pk-pitem__cta" href="' + esc(form + '&task=' + encodeURIComponent(name.ru)) + '">' + d.tag('span', 'pr.order', L('Заказать', 'Order')) + ARROW + '</a>' +
       '</div></li>';
@@ -220,7 +220,7 @@ function renderService(s, cases) {
 
   const html = '' +
     '<section class="pk-hero pk-dirhero" aria-labelledby="pk-h1"><div class="pk-wrap">' +
-      '<a class="pk-back pk-reveal" href="' + SITE + 'price">' + d.tag('span', 'sv.back', L('Все услуги и цены', 'All services & pricing')) + '</a>' +
+      '<a class="pk-back pk-reveal" href="' + SITE + '#services">' + d.tag('span', 'sv.back', L('Все услуги', 'All services')) + '</a>' +
       d.tag('p', k + 'eye', s.eye, 'class="pk-eyebrow pk-reveal"') +
       d.tag('h1', k + 'h1', s.h1, 'class="pk-h1 pk-reveal" id="pk-h1" style="--d:1"') +
       d.tag('p', k + 'lead', s.lead, 'class="pk-lead pk-reveal" style="--d:2"') +
@@ -240,7 +240,7 @@ function renderService(s, cases) {
 
     '<section class="pk-section" aria-labelledby="sv-price"><div class="pk-wrap pk-svc__cols">' +
       '<div class="pk-svc__side">' +
-        d.tag('h2', 'sv.price.h', L('Цены и сроки', 'Prices and timelines'), 'class="pk-h2 pk-reveal" id="sv-price"') +
+        d.tag('h2', 'sv.price.h', L('Состав работ', 'Scope of work'), 'class="pk-h2 pk-reveal" id="sv-price"') +
         d.tag('p', 'sv.price.p', L('Точную стоимость называю после брифа и фиксирую до начала работы.', 'I quote the exact price after the brief and fix it before starting.'), 'class="pk-muted pk-reveal"') +
       '</div>' +
       '<ul class="pk-plist">' + items + '</ul>' +
@@ -272,7 +272,7 @@ function renderService(s, cases) {
   const jsonld = JSON.stringify([
     { '@context': 'https://schema.org', '@type': 'Service', name: s.h1.ru, description: s.desc, url: SITE + s.slug, areaServed: 'RU',
       provider: { '@type': 'Person', name: 'Павел Корчагин', url: SITE },
-      offers: group.items.map((it) => ({ '@type': 'Offer', name: it[0].ru, priceCurrency: 'RUB', price: String(val(it[2]).ru).replace(/[^\d—–-]/g, '').split(/[—–-]/)[0] })) },
+      },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f[0].ru, acceptedAnswer: { '@type': 'Answer', text: f[1].ru } })) }
   ], null, 2);
 

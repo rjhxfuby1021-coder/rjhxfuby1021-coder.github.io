@@ -20,7 +20,7 @@
     <div class="acts"><a class="pill" href="#contact">Придумать проект вместе</a><span class="hand note">← без ТЗ, на созвоне</span></div>
   </div>
   <div class="collage">
-    <a class="ph ph1" href="case.html?id=cafe-shop"><img src="https://static.tildacdn.com/tild6132-3733-4237-a265-653539353236/2026-09-12_19-08-11.png" alt="Сайт кафе"><span>кафе, №1 в поиске</span></a>
+    <a class="ph ph1" href="case.html?id=cafe-shop"><img src="https://static.tildacdn.com/tild6132-3733-4237-a265-653539353236/2026-09-12_19-08-11.png" alt="Сайт кафе"><span>кафе, онлайн-заказы</span></a>
     <a class="ph ph2" href="case.html?id=qledger"><img src="https://texspeckps.ru/img/qledger-cover.webp" alt="QLedger"><span>банковский лендинг</span></a>
     <a class="ph ph3" href="case.html?id=ekskurpiter"><img src="https://texspeckps.ru/img/ekskurpiter-cover.webp" alt="Экскурпитер"><span>прогулки по Неве</span></a>
     <div class="stamp"><div><b>10+</b>проектов<br>с историей</div></div>
@@ -66,7 +66,7 @@
   <div data-rv>
     <div class="kick">Рецепт</div>
     <h2 class="t">Как мы <i>сварим</i> ваш проект</h2>
-    <div class="price-note"><p class="hand" style="color:var(--ink);font-size:28px">Ориентиры по цене:</p><ul id="pr"></ul><p style="margin-top:10px">А если порекомендуете меня друзьям — 10% от их заказа ваши.</p><a data-page="price" class="hand" style="display:inline-block;margin-top:12px;font-size:24px;color:var(--ink);border-bottom:2px solid">все цены →</a></div>
+<p>Опишите задачу, и я уточню объём работ, назову стоимость и сроки.</p><a class="pill" href="brief.html">Обсудить задачу</a>
   </div>
   <ol id="steps" data-rv></ol>
 </div></section>
@@ -111,7 +111,7 @@ $('stQuote').innerHTML=`«${D.feature.review.text}»<small>— ${D.feature.revie
 $('gal').innerHTML=D.all.slice(0,9).map((c,i)=>CR.card(c,i)).join('');
 const st=[['Знакомимся','Созвон: цели, аудитория, бюджет. ТЗ не нужно — вопросы задам я.'],['Рисуем','Структура и визуал, которые согласуем до сборки.'],['Собираем','Вёрстка, анимации, боты и интеграции.'],['Пробуем на вкус','Проверяю на всех устройствах и правлю.'],['Подаём','Запуск — и я остаюсь рядом: правки, метрики, поддержка.']];
 $('steps').innerHTML=st.map(([b,s])=>`<li><div><b>${b}</b><span>${s}</span></div></li>`).join('');
-$('pr').innerHTML=D.prices.slice(0,6).map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+
 $('notes').innerHTML=D.reviews.map(r=>`<article class="letter" style="--r:${rr()}" data-rv><p>${r.text}</p><footer>${r.who}<small>${r.role}</small></footer></article>`).join('');
 $('tools').innerHTML=D.integrations.map(t=>`<span style="--r:${rr()}">${t}</span>`).join('');
 $('faq').innerHTML=D.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');

@@ -28,7 +28,7 @@
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Услуги",
-        "url": "https://texspeckps.ru/price",
+        "url": "https://texspeckps.ru/form",
         "itemListElement": [
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UX/UI-дизайн в Figma" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Сайты на Tilda и Zero Block" } },

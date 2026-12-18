@@ -32,7 +32,7 @@ test('pageKey', () => {
 });
 test('urlFor', () => {
   assert.strictEqual(N.urlFor('ai', 'cases'), '/ai/keys');
-  assert.strictEqual(N.urlFor('ai', 'services'), '/ai/price');
+  assert.strictEqual(N.urlFor('ai', 'services'), '/#services');
   assert.strictEqual(N.urlFor('ai', 'home'), '/ai/');
   assert.strictEqual(N.urlFor('ai', 'other'), '/ai/');
   assert.strictEqual(N.urlFor('bold', 'reviews'), '/bold/reviews.html');

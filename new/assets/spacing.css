@@ -11,3 +11,11 @@ body .acts { row-gap:16px; }
 body .pg-hd + .sec { margin-block-start:16px; }
 :where(h1,h2,h3,h4) { text-wrap:balance; overflow-wrap:anywhere; }
 :where(p,li,blockquote) { text-wrap:pretty; }
+body .qa summary{position:relative;display:block;padding-right:36px;overflow-wrap:anywhere;white-space:normal}
+body .qa summary::after{position:absolute;right:6px;top:50%;margin-top:-.5em}
+body .case-embed{grid-template-columns:min(32%,130px) minmax(0,1fr);overflow-wrap:anywhere}
+@media(max-width:500px){body .case-embed{grid-template-columns:minmax(0,1fr)}}
+body .pk-article > *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+body .pk-article{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+@media(max-width:480px){body .price-note .hand{font-size:clamp(20px,6.6vw,27px)!important;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){body [data-rv],body .pk-reveal{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}

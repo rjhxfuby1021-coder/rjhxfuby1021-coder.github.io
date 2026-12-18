@@ -13,7 +13,7 @@ const { chromium } = require(path.join(process.env.USERPROFILE, '.claude/skills/
         cases: cases && cases.getAttribute('href'), moodVisible: [...document.querySelectorAll('a.c[data-group=mood]')].filter(vis).length,
         sphereVisible: [...document.querySelectorAll('a[data-group=sphere]')].filter(vis).length, scrollX: document.documentElement.scrollWidth > innerWidth };
     });
-    ok(/один сайт/i.test(await p.textContent('body')), w + ' нет объяснения «один сайт»');
+    ok(/выберите оформление/i.test(await p.textContent('body')), w + ' нет заголовка выбора оформления');
     ok(r.main === '/' && r.mainTop < h, w + ' кнопка «Показать сайт» не на первом экране: ' + JSON.stringify(r));
     ok(r.cases === '/portfolio/', w + ' нет «Сразу к кейсам»');
     ok(r.moodVisible === 6 && r.sphereVisible === 0, w + ' видно стилей: ' + r.moodVisible + '/' + r.sphereVisible);

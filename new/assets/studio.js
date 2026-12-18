@@ -12,6 +12,9 @@
   menu.onclick=()=>toggle(!nav.classList.contains('open'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){toggle(false);menu.focus()}});
   const form=$('#contact form'), task=form.elements.task, status=form.querySelector('[role=status]');
+  new IntersectionObserver(([entry])=>{
+    document.body.classList.toggle('at-contact',entry.isIntersecting);
+  }).observe($('#contact'));
   let preset=task.value;
   document.addEventListener('click',e=>{
     if(!menu.contains(e.target))toggle(false);
@@ -28,6 +31,29 @@
     $(".hero").dataset.slide=current;
     slides.forEach((s,j)=>{s.hidden=names[j].hidden=j!==current});
   });
+  if(slides.length){
+    const stage=$('.stage');
+    new IntersectionObserver(([entry])=>{
+      document.body.classList.toggle('past-hero',entry.boundingClientRect.bottom<=70);
+    },{rootMargin:'-70px 0px 0px 0px'}).observe($('.hero'));
+    $('.show').addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();
+      const direction=e.key==='ArrowRight'?1:0;
+      const button=all('.controls button')[direction];
+      button.click();
+      button.focus({preventScroll:true});
+    });
+    let start;
+    stage.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true});
+    stage.addEventListener('touchend',e=>{
+      if(!start)return;
+      const end=e.changedTouches[0], dx=end.clientX-start.clientX;
+      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.5)
+        all('.controls button')[dx<0?1:0].click();
+      start=null;
+    });
+  }
   const filters=all('[data-filter]');
   function filter(key){
     filters.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.filter===key)));
@@ -76,10 +102,9 @@
     },{rootMargin:'350px'}).observe(box);
   }
   if(/^\/portfolio\/.+/.test(location.pathname))goal('case_view',{project:location.pathname});
-  if($('#prices'))new IntersectionObserver(([entry],observer)=>{
-    if(entry.isIntersecting){goal('prices_view');observer.disconnect()}
-  }).observe($('#prices'));
+  if(location.hash==='#prices')location.replace('#contact');
   form.addEventListener('input',()=>goal('lead_start'),{once:true});
+  form.addEventListener('input',()=>{if(!form.querySelector('button').disabled)status.textContent=''});
   form.onsubmit=async e=>{
     e.preventDefault();
     const contact=form.elements.contact;
@@ -87,7 +112,7 @@
     const btn=form.querySelector('button');
     if(btn.disabled)return;
     const text=['Заявка с сайта',location.pathname,task.value.trim(),contact.value.trim()].join('\n');
-    btn.disabled=true;status.textContent='Отправляю…';
+    btn.disabled=task.readOnly=contact.readOnly=true;status.textContent='Отправляю…';
     try{
       const response=await fetch('https://texspeckps-form.texspeckps.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text}),signal:AbortSignal.timeout(15000)});
       if(!response.ok||!(await response.json()).ok)throw Error();
@@ -95,6 +120,6 @@
       form.reset();preset=task.value;goal('lead_sent');
     }catch{
       status.innerHTML='Не удалось подтвердить отправку. Текст сохранён в форме. <a class="more" href="https://t.me/PavelTexSpec">Написать Павлу в Telegram ↗</a>';
-    }finally{btn.disabled=false}
+    }finally{btn.disabled=task.readOnly=contact.readOnly=false}
   };
 })();

@@ -1,4 +1,4 @@
-/* Общая панель навигации для всех стилей: «Кейсы · Цены · Демо-бот · Написать · Стиль ⇄».
+/* Общая панель навигации для всех стилей: «Кейсы · Услуги · Демо-бот · Написать · Стиль ⇄».
    Подключается сама: в стилях — через styleSwitch() из data.js, в /ai/ — тегом <script> из src/merge-new.js. */
 (function (root) {
   const STYLES = [
@@ -22,7 +22,7 @@
     for (const k of Object.keys(table)) if (table[k].test(leaf)) return k;
     return 'other';
   };
-  const AI_URL = { contact: '/ai/form', home: '/ai/', cases: '/ai/keys', services: '/ai/price', reviews: '/ai/otzivi', blog: '/ai/blog', faq: '/ai/faq' };
+  const AI_URL = { contact: '/ai/form', home: '/ai/', cases: '/ai/keys', services: '/#services', reviews: '/ai/otzivi', blog: '/ai/blog', faq: '/ai/faq' };
   const ST_URL = { contact: 'contact.html', cases: 'cases.html', services: 'services.html', reviews: 'reviews.html', blog: 'blog.html', faq: 'faq.html' };
   // у творческого стиля своя страница заявки — «бриф»
   const urlFor = (slug, key) => key === 'bot' ? '/scenarios.html?style=' + slug : slug === 'ai' ? (AI_URL[key] || '/ai/') : '/' + slug + '/' + (slug === 'creative' && key === 'contact' ? 'brief.html' : (ST_URL[key] || ''));
@@ -72,8 +72,8 @@
 #pk-nav .pk-demo{color:#d5ff45}
 @media(max-width:850px){#pk-nav .pk-demo span,#pk-nav .pk-st b{display:none}}
 @media(max-width:560px){#pk-nav{left:12px;right:12px;transform:none;justify-content:space-between;font-size:13px}
- #pk-nav a,#pk-nav button{padding:13px 5px}#pk-nav{gap:0;left:6px;right:6px}#pk-nav .pk-st span{display:none}#pk-nav .pk-st{font-size:19px;padding:10px 8px}#pk-nav-menu{width:min(280px,calc(100vw - 24px))}}
-@media(max-width:370px){#pk-nav{font-size:12px}#pk-nav>a{padding-inline:3px}}
+ #pk-nav a,#pk-nav button{padding:13px 5px}#pk-nav{gap:0;left:6px;right:6px}#pk-nav .pk-st{font-size:inherit;padding:12px 4px;gap:2px}#pk-nav-menu{width:min(280px,calc(100vw - 24px))}}
+@media(max-width:370px){#pk-nav{font-size:11px}#pk-nav>a{padding-inline:2px}}
 @media print{#pk-nav{display:none}}`;
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -88,10 +88,10 @@
       '<a href="' + urlFor(s.slug, key) + '"' + (s.slug === slug ? ' aria-current="true"' : '') + '>' + esc(s.name) + '</a>').join('');
     const nav = document.createElement('nav');
     nav.id = 'pk-nav'; nav.setAttribute('aria-label', 'Навигация по сайту');
-    nav.innerHTML = '<a href="' + urlFor(slug, 'cases') + '">Кейсы</a><a href="' + urlFor(slug, 'services') + '">Цены</a>'
+    nav.innerHTML = '<a href="' + urlFor(slug, 'cases') + '">Кейсы</a><a href="' + urlFor(slug, 'services') + '">Услуги</a>'
       + '<a class="pk-demo" href="' + urlFor(slug, 'bot') + '">Тест-бот<span> · 8 сценариев</span></a>'
       + '<a class="pk-go" href="' + urlFor(slug, 'contact') + '">Написать</a>'
-      + '<button type="button" class="pk-st" aria-label="Сменить стиль" aria-haspopup="true" aria-expanded="false" aria-controls="pk-nav-menu"><span>Стиль:</span> <b>' + esc(me.name) + '</b> ⇄</button>'
+      + '<button type="button" class="pk-st" aria-label="Сменить стиль" aria-haspopup="true" aria-expanded="false" aria-controls="pk-nav-menu"><span>Стиль</span> <b>' + esc(me.name) + '</b> ⇄</button>'
       + '<div id="pk-nav-menu" hidden>' + group('mood', 'По настроению') + '<a class="pk-all" href="/">Основной сайт</a><a class="pk-all" href="/styles.html">На экран выбора стиля</a></div>';
     document.body.appendChild(nav);
     const btn = nav.querySelector('.pk-st'), menu = nav.querySelector('#pk-nav-menu');

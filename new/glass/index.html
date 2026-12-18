@@ -133,21 +133,21 @@ section{padding:clamp(60px,8vw,110px) 0}
 footer.f{padding:30px 0 40px;font-size:14px;color:var(--g)}
 footer.f .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer.f a{margin-left:16px}
-[data-rv]{opacity:0;transform:translateY(24px) scale(.98);filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}[data-rv].in{opacity:1;transform:none;filter:none}
+[data-rv]{opacity:0;transform:translateY(24px) scale(.98);filter:none;transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}[data-rv].in{opacity:1;transform:none;filter:none}
 .style-switch{position:fixed;right:16px;bottom:16px;z-index:50;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(20px);border:1px solid #fff;font-size:14px;font-weight:500;box-shadow:0 10px 30px -14px rgba(40,40,120,.4)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-rv]{opacity:1;transform:none;filter:none}}
 </style>
 <link rel="stylesheet" href="../assets/logo.css?v=20261013001751">
-</head>
+<style>[data-rv]{filter:none;transition-duration:.32s}.hero [data-rv]{opacity:1;transform:none}</style></head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="nav"><div class="gl"><a href="#" style="position:relative"><span class="pk-logo pk-logo--glass"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span></a><nav><a data-page="cases">Кейсы</a><a data-page="price">Цены</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a></nav><a class="btn dk" href="#contact">Обсудить</a></div></div>
+<div class="nav"><div class="gl"><a href="#" style="position:relative"><span class="pk-logo pk-logo--glass"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span></a><nav><a data-page="cases">Кейсы</a><a data-page="price">Услуги</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a></nav><a class="btn dk" href="#contact">Обсудить</a></div></div>
 
 <main class="w">
   <div class="hero">
     <div data-rv>
       <span class="chip gl"><i></i>Свободен для новых проектов</span>
-      <h1>Ваш бизнес — <span>на автопилоте</span></h1>
+      <h1>От заявки <span>до оплаты</span></h1>
       <p>Сайт, чат-бот с ИИ, онлайн-школа и рассылки складываются в одну систему. Клиент приходит, получает ответ, платит — без вашего участия.</p>
       <div class="acts"><a class="btn dk" href="#contact">Обсудить проект</a><a class="btn gl" data-page="cases">Смотреть кейсы</a></div>
     </div>
@@ -158,7 +158,7 @@ footer.f a{margin-left:16px}
   </div>
 
   <section style="padding-top:0">
-    <div class="sh"><h2>Что входит в <span>систему</span></h2><a class="more" data-page="price">Услуги и цены →</a></div>
+    <div class="sh"><h2>Что входит в <span>систему</span></h2><a class="more" data-page="price">Услуги →</a></div>
     <div class="svc" id="svc"></div>
   </section>
 
@@ -185,10 +185,10 @@ footer.f a{margin-left:16px}
     <div class="gl phone" data-rv><div class="hd">Салон «Жадор»<small id="st">онлайн</small></div><div id="chat"></div><div id="replies"></div></div>
   </div></section>
 
-  <section style="padding-top:0">
-    <div class="sh"><h2>Ориентиры по <span>цене</span></h2><a class="more" data-page="price">Калькулятор →</a></div>
-    <div class="pr" id="pr" data-rv></div>
-  </section>
+
+
+
+
 
   <section style="padding-top:0">
     <div class="sh"><h2>Что говорят <span>клиенты</span></h2><a class="more" data-page="reviews">Все отзывы →</a></div>
@@ -211,12 +211,12 @@ const D=DATA,$=id=>document.getElementById(id);
 const N=['Figma','Tilda','Salebot + ИИ','Bizon365','Рассылки','GetCourse'];
 $('ring').innerHTML=N.map((n,i)=>{const a=i/N.length*360-90,r=50;return `<div class="node" style="left:${50+r*Math.cos(a*Math.PI/180)}%;top:${50+r*Math.sin(a*Math.PI/180)}%"><em class="gl" style="--back:0deg">${n}</em></div>`}).join('');
 const IC=[['F','#a259ff'],['T','#5b5bf7'],['AI','#ff6f91'],['GC','#22b8a0'],['@','#f59e0b']];
-$('svc').innerHTML=D.services.map(([h,p,b],i)=>`<div class="gl" data-rv><div class="ico" style="background:${IC[i][1]}">${IC[i][0]}</div><h3>${h}</h3><p>${p}</p><small>${b}</small></div>`).join('')+`<a class="gl" data-page="price" data-rv style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start"><h3 style="position:relative">Всё вместе — под ключ</h3><p style="position:relative">Или любой этап отдельно. Подробнее о каждой услуге →</p></a>`;
+$('svc').innerHTML=D.services.map(([h,p,b],i)=>`<div class="gl" data-rv><div class="ico" style="background:${IC[i][1]}">${IC[i][0]}</div><h3>${h}</h3><p>${p}</p></div>`).join('')+`<a class="gl" data-page="price" data-rv style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start"><h3 style="position:relative">Всё вместе — под ключ</h3><p style="position:relative">Или любой этап отдельно. Подробнее о каждой услуге →</p></a>`;
 $('cImg').src=D.cases[0].img;
 $('cNums').innerHTML=D.feature.nums.slice(0,4).map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 $('cQ').textContent='«'+D.feature.review.text+'» — '+D.feature.review.who;
 $('works').innerHTML=D.all.slice(1,7).map(c=>`<a class="gl wk" data-rv ${c.url?`href="${c.url}" target="_blank" rel="noopener"`:'href="#contact"'}><img src="${c.img}" alt="${c.t}" loading="lazy"><div class="bd"><small>${c.type} · ${c.client?'клиент':'свой проект'}</small><h4>${c.t}</h4><div class="fc"><b>${c.f[0]}</b> ${c.f[1]}</div></div></a>`).join('');
-$('pr').innerHTML=D.prices.map(([a,b])=>`<span class="gl">${a}<b>${b}</b></span>`).join('');
+
 $('revs').innerHTML=D.reviews.map(r=>`<article class="gl rev" data-rv><p>«${r.text}»</p><footer><span class="av">${r.ini}</span><div><b>${r.who}</b><br><small>${r.role}</small></div></footer></article>`).join('');
 mountBot({chat:$('chat'),replies:$('replies'),status:$('st'),onEnd:r=>r.innerHTML='<a class="btn dk" style="height:44px" href="#contact">Хочу такого ассистента</a>'});
 reveal();styleSwitch('Сменить стиль');

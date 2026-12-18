@@ -57,11 +57,14 @@ module.exports = function mergeNew(root) {
     const route = '/ai/' + rel.replace(/\.html$/, '');
     fs.writeFileSync(path.join(SITE, rel), stub(route));
   }
+  for (const dir of [SITE, AI]) fs.writeFileSync(path.join(dir,'price.html'),stub('/#contact').replace(' + location.search + location.hash',''));
   // общая 404 GitHub Pages — версия нынешнего сайта с исправленными ссылками
   fs.copyFileSync(path.join(AI, '404.html'), path.join(SITE, '404.html'));
 
   // ---------- 3. новый сайт -> корень ----------
   const metrika = (fs.readFileSync(path.join(AI, 'index.html'), 'utf8').match(/<script>\(function\(m,e,t,r,i,k,a\)[\s\S]*?<\/noscript>/) || [''])[0];
+  const imagePaths = require('./data/images.json');
+  const localImages = text => text.replace(/https:\/\/static\.tildacdn\.com\/[^"'\s)<>]+/g, src=>imagePaths[src] || src).replaceAll('https://texspeckps.ru/img/','/img/');
   let copied = 0;
   (function copy(from, to) {
     for (const f of fs.readdirSync(from)) {
@@ -69,7 +72,10 @@ module.exports = function mergeNew(root) {
       const a = path.join(from, f), b = path.join(to, f);
       if (fs.statSync(a).isDirectory()) { fs.mkdirSync(b, { recursive: true }); copy(a, b); continue; }
       if (f.endsWith('.html')) {
-        let html = fs.readFileSync(a, 'utf8');
+        let html = localImages(fs.readFileSync(a, 'utf8'));
+        html = html.replace(/(src="[^"]*\/(?:engine|site|content)\.js\?v=)[^"]+/g,(_,prefix)=>prefix+NAVV);
+        html = html.replace(/assets\/logo\.css\?v=\d+/g, 'assets/logo.css?v=20261218b');
+        if(!html.includes('rel="icon"')) html=html.replace('</head>','<link rel="icon" href="/favicon.svg?v=2"></head>');
         if (metrika && !html.includes('mc.yandex.ru')) html = html.replace('</head>', metrika + '\n</head>');
         // SEO: в поиске — экран выбора и нынешний сайт (/ai/). Страницы стилей — витрина для людей:
         // не индексируются (иначе 17 похожих версий одних кейсов и цен конкурируют между собой), но ссылки по ним учитываются.
@@ -82,7 +88,8 @@ module.exports = function mergeNew(root) {
         else if (!/name="robots"/.test(html)) html = html.replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>');
         if (!/name="description"/.test(html)) html = html.replace('</head>', '<meta name="description" content="Павел Корчагин — технический специалист: дизайн в Figma, сайты на Tilda, чат-боты Salebot с ИИ, онлайн-школы GetCourse.">\n</head>');
         fs.writeFileSync(b, html);
-      } else fs.copyFileSync(a, b);
+      } else if (f.endsWith('.js')) fs.writeFileSync(b,localImages(fs.readFileSync(a,'utf8')));
+      else fs.copyFileSync(a, b);
       copied++;
     }
   })(NEW, SITE);
@@ -92,14 +99,13 @@ module.exports = function mergeNew(root) {
   const STYLES = fs.readdirSync(NEW).filter((d) => fs.existsSync(path.join(NEW, d, 'index.html')) && d !== 'tools');
   const chooser = fs.readFileSync(path.join(SITE,'index.html'),'utf8')
     .replace(/<link rel="canonical"[^>]+>/, '<meta name="robots" content="noindex,follow">')
-    .replace('href="/ai/">Показать сайт', 'href="/">На главную')
-    .replace('href="/ai/keys"', 'href="/portfolio/"')
+    .replace(/<title>.*?<\/title>/, '<title>Выбор оформления — Павел Корчагин</title>')
     .replaceAll('ИИшный', 'Классический').replaceAll('нынешний сайт','тёмная тема');
   fs.writeFileSync(path.join(SITE,'styles.html'),chooser);
   const urls = require('./studio')(root, metrika, DOMAIN);
   const oldMap = fs.existsSync(path.join(SITE, 'sitemap.xml')) ? fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8') : '';
   const oldLocs = [...oldMap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, ''))
-    .filter((u) => u !== '/spasibo').map((u) => u === '/' ? '/ai/' : '/ai' + u);
+    .filter((u) => !['/spasibo','/price'].includes(u)).map((u) => u === '/' ? '/ai/' : '/ai' + u);
   const all = [...new Set(urls.concat(oldLocs))];
   fs.writeFileSync(path.join(SITE, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + all.map((u) => `  <url><loc>${DOMAIN}${u}</loc></url>`).join('\n') + '\n</urlset>\n');

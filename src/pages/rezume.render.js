@@ -8,7 +8,7 @@ const FACTS = [
   [{ ru: 'Город', en: 'City' }, { ru: 'Троицк (Москва)', en: 'Troitsk (Moscow)' }],
   [{ ru: 'Формат', en: 'Format' }, { ru: 'Удалённо', en: 'Remote' }],
   [{ ru: 'Занятость', en: 'Employment' }, { ru: 'Полная, частичная, проектная', en: 'Full-time, part-time, project' }],
-  [{ ru: 'Стоимость проекта', en: 'Project rate' }, { ru: 'от 5 000 ₽', en: 'from 5 000 ₽' }]
+  [{ ru: 'Стоимость проекта', en: 'Project rate' }, { ru: 'После обсуждения задачи', en: 'After a project brief' }]
 ];
 const SPEC = [
   [{ ru: 'Сайты на Tilda', en: 'Websites on Tilda' }, { ru: 'Лендинги, многостраничные сайты, магазины, портфолио, кастомная вёрстка в Zero Block.', en: 'Landing pages, multi-page sites, stores, portfolios, custom Zero Block layouts.' }],

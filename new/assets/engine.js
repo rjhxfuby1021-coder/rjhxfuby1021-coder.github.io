@@ -58,8 +58,7 @@ window.ENGINE = function (T) {
     cta: (o) => `<section class="cta"><div class="w"><h2 class="cta-title">${o.h}</h2>${o.p ? `<p class="cta-text">${o.p}</p>` : ''}<div class="acts">${U.btn(o.btn || v('cta.btn', 'Оставить заявку'), P.contact, 1)}${U.btn(v('cta.btn2', 'Telegram'), 'https://t.me/PavelTexSpec', 2, true)}</div></div></section>`,
     card: (c, i) => `<article class="card" data-cat="${c.cat}" data-sphere="${c.sphere || 'other'}"><a class="card-img" href="${caseUrl(c.id)}"><img src="${c.img}" alt="${esc(c.t)}" loading="lazy"></a><div class="card-body"><p class="card-type">${esc(c.type)} · ${c.client ? v('cases.client', 'клиент') : v('cases.own', 'свой проект')}</p><h3 class="card-title"><a href="${caseUrl(c.id)}">${esc(c.t)}</a></h3><p class="card-text">${esc(c.p)}</p>${c.f ? `<p class="card-fact"><b>${esc(c.f[0])}</b> <span>${esc(c.f[1])}</span></p>` : ''}<a class="card-more" href="${caseUrl(c.id)}">${v('cases.more', 'Подробнее →')}</a></div></article>`,
     cards: (list) => `<div class="cards">${list.map((c, i) => U.card(c, i)).join('')}</div>`,
-    prow: ([n, d, p, t]) => `<div class="prow"><div class="prow-main"><b class="prow-name">${esc(n)}</b><p class="prow-desc">${esc(d)}${t ? ` <span class="prow-time">${v('services.time', '·')} ${esc(t)}</span>` : ''}</p></div><span class="prow-price">${esc(p)}</span></div>`,
-    pack: ([n, d, o, p]) => `<div class="pack"><b>${esc(n)}</b><p>${esc(d)}</p><p class="pack-price"><s>${esc(o)}</s> <strong>${esc(p)}</strong></p></div>`,
+    prow: ([n, d, p, t]) => `<div class="prow"><div class="prow-main"><b class="prow-name">${esc(n)}</b><p class="prow-desc">${esc(d)}${t ? ` <span class="prow-time">${v('services.time', '·')} ${esc(t)}</span>` : ''}</p></div></div>`,
     review: (r, c) => `<article class="review"><blockquote><p>${esc(r.text)}</p></blockquote><footer><span class="rev-ava">${esc(r.ini)}</span><span><b class="rev-name">${esc(r.name)}</b><span class="rev-role">${esc(r.role)} · ${esc(r.project)}</span></span></footer>${c ? `<a class="rev-proj" href="${caseUrl(c.id)}"><img src="${c.img}" alt="${esc(c.t)}" loading="lazy"><span>${v('reviews.proj', 'Проект')} →</span></a>` : ''}</article>`,
     // Демо-бот в Telegram (DATA.bot): only — коды сценариев, которые показать; без него — все восемь
     demo: (only) => {
@@ -166,12 +165,11 @@ window.ENGINE = function (T) {
     },
     services() {
       const G = C.price;
-      return U.hd({ crumbs: U.crumbs([[v('nav.services', 'Услуги')]]), kicker: v('services.kicker'), h1: v('services.h1', 'Услуги и цены'), lead: v('services.lead'), note: v('services.note'), extra: `<nav class="price-nav">${G.map((g) => `<a href="#${g.id}">${esc(g.tab)}</a>`).join('')}</nav>` })
+      return U.hd({ crumbs: U.crumbs([[v('nav.services', 'Услуги')]]), h1:'Услуги',lead:'Опишите задачу, и я уточню объём работ, назову стоимость и сроки.',acts:U.btn('Обсудить задачу',P.contact),extra: `<nav class="price-nav">${G.map((g) => `<a href="#${g.id}">${esc(g.tab)}</a>`).join('')}</nav>` })
         + G.map((g) => { const [no, h, lead] = v('services.intro.' + g.id, [g.num, g.title, g.lead]);
           return `<section class="pgroup" id="${g.id}"><div class="w"><div class="pgroup-hd"><p class="kicker">${no}</p><h2 class="sec-title">${h}</h2><p class="sec-lead">${lead}</p>${U.btn(v('services.groupBtn', 'Подробнее о направлении'), P.service + '?s=' + g.id, 2)}${g.id === 'salebot' && D.bot ? U.btn(v('demo.try', 'Протестировать бота'), P.service + '?s=salebot#demo', 2) : ''}</div>
-            <div class="prows">${g.items.map(U.prow).join('')}</div>${(g.packs || []).length ? `<p class="kicker packs-h">${v('services.packsH', 'Готовые пакеты')}</p><div class="packs">${g.packs.map(U.pack).join('')}</div>` : ''}</div></section>`; }).join('')
-        + U.sec({ cls: 'sec-how', kicker: v('services.howK'), title: v('services.howH', 'Как формируется цена'), body: `<ol class="steps">${v('services.how', []).map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join('')}</ol>` })
-        + U.cta({ h: v('services.endH', 'Не нашли нужное?'), p: v('services.endP'), btn: v('services.endBtn') });
+            <div class="prows">${g.items.map(U.prow).join('')}</div></div></section>`; }).join('')
+        + U.cta({ h: 'Обсудим задачу?', p: v('services.endP'), btn: v('services.endBtn') });
     },
     service() {
       const DEMO = { salebot: 'all', webinar: ['webinar'] }; // где показывать демо-бота
@@ -179,10 +177,10 @@ window.ENGINE = function (T) {
       if (!S) return U.hd({ h1: v('service.nf', 'Направление не найдено'), acts: U.btn(v('nav.services', 'Услуги'), P.services) });
       const I = v('service.intro.' + s, { h: esc(S.h1), p: esc(S.lead) }); document.title = S.name + ' — ' + v('titleSfx', 'Павел Корчагин');
       const cases = (S.cases || []).filter((id) => !EX.includes(id)).map(short).filter(Boolean);
-      return U.hd({ crumbs: U.crumbs([[v('nav.services', 'Услуги'), P.services], [esc(S.name)]]), kicker: esc(S.eye), h1: I.h, lead: I.p, note: I.note, acts: U.btn(v('service.ctaBtn', 'Обсудить задачу'), P.contact + '?service=' + s) + (DEMO[s] ? U.btn(v('demo.try', 'Протестировать бота'), '#demo', 2) : U.btn(v('service.priceBtn', 'Цены'), '#menu', 2)) })
+      return U.hd({ crumbs: U.crumbs([[v('nav.services', 'Услуги'), P.services], [esc(S.name)]]), kicker: esc(S.eye), h1: I.h, lead: I.p, note: I.note, acts: U.btn(v('service.ctaBtn', 'Обсудить задачу'), P.contact + '?service=' + s) + (DEMO[s] ? U.btn(v('demo.try', 'Протестировать бота'), '#demo', 2) : U.btn('Что входит', '#menu', 2)) })
         + (DEMO[s] ? U.demo(DEMO[s] === 'all' ? null : DEMO[s]) : '')
         + U.sec({ cls: 'sec-who', kicker: v('service.whoK'), title: v('service.whoH', 'Кому подойдёт'), body: `<div class="who">${keep(S.who).map(([w, t]) => `<div class="who-item"><b>${esc(w)}</b><span>${esc(t)}</span></div>`).join('')}</div>` })
-        + U.sec({ id: 'menu', cls: 'sec-menu', kicker: v('service.menuK'), title: v('service.menuH', 'Что можно заказать'), body: `<div class="prows">${G.items.map(U.prow).join('')}</div>${(G.packs || []).length ? `<div class="packs">${G.packs.map(U.pack).join('')}</div>` : ''}` })
+        + U.sec({ id: 'menu', cls: 'sec-menu', kicker: v('service.menuK'), title: 'Что можно заказать', body: `<div class="prows">${G.items.map(U.prow).join('')}</div>` })
         + (cases.length ? U.sec({ cls: 'sec-scases', kicker: v('service.casesK'), title: v('service.casesH', 'Кейсы направления'), body: U.cards(cases) }) : '')
         + U.sec({ cls: 'sec-how', kicker: v('service.stepsK'), title: v('service.stepsH', 'Как пойдёт работа'), body: `<ol class="steps">${v('service.steps', []).map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join('')}</ol>` })
         + U.sec({ cls: 'sec-faq', kicker: v('service.faqK'), title: v('service.faqH', 'Вопросы'), body: `<div class="qa-list">${keep(S.faq).map(U.qa).join('')}</div>` })
@@ -195,7 +193,7 @@ window.ENGINE = function (T) {
     },
     faq() {
       return U.hd({ crumbs: U.crumbs([[v('nav.faq', 'Вопросы')]]), kicker: v('faq.kicker'), h1: v('faq.h1', 'Вопросы и ответы'), lead: v('faq.lead') })
-        + U.sec({ cls: 'sec-faq', body: `<div class="faq-grid"><div class="qa-list">${keep(C.faq).map(U.qa).join('')}</div><aside class="assistant"><p class="kicker">${v('faq.aiK', 'ИИ-ассистент 24/7')}</p><h2 class="sec-title">${v('faq.aiH', 'Не нашли ответ?')}</h2><p>${v('faq.aiP', 'Ассистент знает всё об услугах, сроках и ценах.')}</p><div class="ai-dock" id="ai-dock"><p class="ai-dock-wait">${v('faq.aiWait', 'Загружаю ассистента…')}</p></div><p class="assistant-alt">${v('faq.aiAlt', 'Или напишите мне в')} <a href="https://t.me/PavelTexSpec" target="_blank" rel="noopener">Telegram</a></p></aside></div>` })
+        + U.sec({ cls: 'sec-faq', body: `<div class="faq-grid"><div class="qa-list">${keep(C.faq).map(U.qa).join('')}</div><aside class="assistant"><p class="kicker">${v('faq.aiK', 'ИИ-ассистент 24/7')}</p><h2 class="sec-title">${v('faq.aiH', 'Не нашли ответ?')}</h2><p>${v('faq.aiP', 'Ассистент знает всё об услугах, сроках и проектах.')}</p><div class="ai-dock" id="ai-dock"><p class="ai-dock-wait">${v('faq.aiWait', 'Загружаю ассистента…')}</p></div><p class="assistant-alt">${v('faq.aiAlt', 'Или напишите мне в')} <a href="https://t.me/PavelTexSpec" target="_blank" rel="noopener">Telegram</a></p></aside></div>` })
         + U.cta({ h: v('faq.endH', 'Остались вопросы?'), p: v('faq.endP') });
     },
     about() {

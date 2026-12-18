@@ -37,7 +37,7 @@ window.ROOT = '../';
     foot.innerHTML = `<div class="w"><div class="cols4">
       <div><div class="sig">${LOGO('creative')}</div><p style="margin-top:12px;color:var(--g);max-width:30ch">Мастерская сайтов, ботов и онлайн-школ. Одна голова — одна история от эскиза до оплаты.</p></div>
       <div><h4>Работы</h4><a href="cases.html">Весь альбом</a><a href="cases.html?f=Tilda">Сайты</a><a href="cases.html?f=Salebot">Боты</a><a href="cases.html?f=GetCourse">Школы</a><a href="cases.html?f=Figma">Дизайн</a></div>
-      <div><h4>Мастерская</h4><a href="services.html">Услуги и цены</a><a href="reviews.html">Письма заказчиков</a><a href="blog.html">Журнал</a><a href="faq.html">Вопросы</a><a href="bonus.html">10% за рекомендацию</a></div>
+      <div><h4>Мастерская</h4><a href="services.html">Услуги</a><a href="reviews.html">Письма заказчиков</a><a href="blog.html">Журнал</a><a href="faq.html">Вопросы</a><a href="bonus.html">10% за рекомендацию</a></div>
       <div><h4>Связь</h4><a href="brief.html">Рассказать об идее</a><a href="https://t.me/PavelTexSpec" target="_blank" rel="noopener">Telegram</a><a href="about.html">Обо мне</a></div>
     </div><div class="base"><span>© 2026 Павел Корчагин · Троицк (Москва)</span><span><a href="privacy.html" style="display:inline">Политика конфиденциальности</a></span></div></div>`;
   }

@@ -118,7 +118,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 <section class="win out act" id="w-welcome" style="left:120px;top:24px;width:min(560px,46vw)" data-title="Добро пожаловать.exe" data-ico="★">
   <div class="tb"><span>★ Добро пожаловать в ПавелOS 98</span><div class="ctl"><button class="out" data-min>_</button><button class="out" data-close>✕</button></div></div>
   <div class="body welcome">
-    <h1>Один специалист вместо <s>пяти</s> подрядчиков</h1>
+    <h1>Сайты, чат-боты и онлайн-школы</h1>
     <p>Мастер установки соберёт для вашего бизнеса полную систему продаж. Дизайн в Figma, сайт на Tilda, чат-бот в Salebot, школу на GetCourse и рассылки — всё ставит один человек.</p>
     <ul class="inst"><li>Дизайн в Figma <b>✓ установлено</b></li><li>Сайт на Tilda · Zero Block <b>✓ установлено</b></li><li>Чат-бот Salebot + ИИ <b>✓ установлено</b></li><li>Школа GetCourse и вебинары <b>✓ установлено</b></li><li>Пропадать после сдачи <b style="color:#a00">✕ не найдено</b></li></ul>
     <div class="bar in"><i></i></div>
@@ -147,8 +147,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 </section>
 
 <!-- Цены -->
-<section class="win out hidden" id="w-price" style="left:300px;top:70px;width:440px" data-title="Цены.txt" data-ico="📝">
-  <div class="tb"><span>📝 Цены.txt — Блокнот</span><div class="ctl"><button class="out" data-min>_</button><button class="out" data-close>✕</button></div></div>
+<section class="win out hidden" id="w-price" style="left:300px;top:70px;width:440px" data-title="Задача.txt" data-ico="📝">
+  <div class="tb"><span>📝 Задача.txt — Блокнот</span><div class="ctl"><button class="out" data-min>_</button><button class="out" data-close>✕</button></div></div>
   <div class="menu"><span>Файл</span><span>Правка</span><span>Поиск</span><span>Справка</span></div>
   <div class="body" style="padding:3px"><div class="in np" id="np"></div></div>
 </section>
@@ -180,7 +180,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 </section>
 
 <div class="smenu out" id="smenu"><div class="side"><b>ПавелOS</b> 98</div><ul>
-  <li><a data-page="cases">📁 Все кейсы</a></li><li><a data-page="price">💰 Услуги и цены</a></li><li><a data-page="bot">🤖 Демо-бот</a></li><li><a data-page="reviews">✉ Отзывы</a></li><li><a data-page="faq">❓ Вопросы</a></li><li><a data-page="blog">📰 Блог</a></li><li><a data-page="about">🖥 Резюме</a></li>
+  <li><a data-page="cases">📁 Все кейсы</a></li><li><a data-page="price">💰 Услуги</a></li><li><a data-page="bot">🤖 Демо-бот</a></li><li><a data-page="reviews">✉ Отзывы</a></li><li><a data-page="faq">❓ Вопросы</a></li><li><a data-page="blog">📰 Блог</a></li><li><a data-page="about">🖥 Резюме</a></li>
   <hr><li><a href="https://t.me/PavelTexSpec" target="_blank" rel="noopener">✈ Написать в Telegram</a></li><li><a href="../index.html">↺ Сменить стиль…</a></li></ul></div>
 <div class="task out"><button class="start out" id="startBtn"><i></i>Пуск</button><span class="tb-logo" style="display:flex;align-items:center;padding:0 8px"><span class="pk-logo pk-logo--retro"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span></span><div class="tasks" id="tasks"></div><div class="tray in" style="background:var(--face)"><span>🔊</span><span id="clock"></span></div></div>
 
@@ -189,12 +189,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 <script src="site.js?v=20261013001751"></script>
 <script>
 const D=DATA,$=id=>document.getElementById(id);
-const ICONS=[['w-welcome','★','Привет.exe'],['w-files','📁','Мои проекты'],['w-case','📄','Кейс_кафе.doc'],['w-bot','💬','ИИ-бот.exe'],['w-price','📝','Цены.txt'],['w-mail','✉','Отзывы'],['w-about','🖥','О системе']];
+const ICONS=[['w-welcome','★','Привет.exe'],['w-files','📁','Мои проекты'],['w-case','📄','Кейс_кафе.doc'],['w-bot','💬','ИИ-бот.exe'],['w-price','📝','Задача.txt'],['w-mail','✉','Отзывы'],['w-about','🖥','О системе']];
 $('icons').innerHTML=ICONS.map(([id,g,l])=>`<button class="ic" data-open="${id}"><span class="g">${g}</span><span>${l}</span></button>`).join('');
 $('files').innerHTML=D.all.slice(0,9).map(c=>`<a class="file" ${c.url?`href="${c.url}" target="_blank" rel="noopener"`:'href="#" data-open="w-contact"'} title="${c.p}"><img src="${c.img}" alt="" loading="lazy"><b>${c.t}</b></a>`).join('');
 const F=D.feature;
 $('doc').innerHTML=`<h2>Кафе «Приятного аппетита»</h2><p>${F.task}</p><p style="margin-top:8px">${F.solution}</p><table>${F.nums.map(([b,s])=>`<tr><td>${b}</td><td>${s}</td></tr>`).join('')}</table><blockquote>«${F.review.text}» — ${F.review.who}, ${F.review.role}</blockquote><p style="margin-top:10px"><a href="https://priyatnogoappetita.tilda.ws/" target="_blank" rel="noopener" style="color:#00e;text-decoration:underline">Открыть сайт кафе</a></p>`;
-$('np').textContent='ЦЕНЫ (ориентиры «от»)\n=====================\n'+D.prices.map(([a,b])=>(a+' ').padEnd(30,'.')+' '+b).join('\n')+'\n\nСроки: визитка — от 5–7 раб. дней,\nZero Block с анимацией — от 2–3 недель.\nРекомендация друга = 10% вам.\n\nПолный прайс: меню Пуск → Услуги и цены';
+$('np').textContent='Опишите задачу, и я уточню объём работ, назову стоимость и сроки.';
 $('mrows').innerHTML=D.reviews.map((r,i)=>`<div class="row${i?'':' on'}" data-i="${i}"><b>${r.who}</b><span>Отзыв: ${r.role}</span></div>`).join('');
 const showMail=i=>{$('mtxt').textContent=D.reviews[i].text;document.querySelectorAll('.mail .row').forEach((r,j)=>r.classList.toggle('on',j===i))};showMail(0);
 $('mrows').onclick=e=>{const r=e.target.closest('.row');if(r)showMail(+r.dataset.i)};

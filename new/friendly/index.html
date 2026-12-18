@@ -143,13 +143,13 @@ footer.f a{margin-left:18px;font-weight:800}
 <link rel="stylesheet" href="../assets/logo.css?v=20261013001751">
 </head>
 <body>
-<header class="nav"><div class="w"><a class="logo" href="#"><span class="pk-logo pk-logo--friendly"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span></a><nav class="clay"><a data-page="cases">Кейсы</a><a data-page="price">Цены</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a></nav><a class="btn" href="#contact">Написать</a></div></header>
+<header class="nav"><div class="w"><a class="logo" href="#"><span class="pk-logo pk-logo--friendly"><span class="pk-mark" aria-hidden="true">ПК</span><span class="pk-word">Павел Корчагин</span></span></a><nav class="clay"><a data-page="cases">Кейсы</a><a data-page="price">Услуги</a><a data-page="reviews">Отзывы</a><a data-page="blog">Блог</a></nav><a class="btn" href="#contact">Написать</a></div></header>
 
 <main class="w">
   <div class="hero">
     <div data-rv>
       <span class="hi clay"><b>👋</b> Привет! Я Павел</span>
-      <h1>Помогу бизнесу продавать онлайн — <span class="u">без головной боли</span></h1>
+      <h1>Сайты и боты <span class="u">без лишних хлопот</span></h1>
       <p>Нарисую дизайн, соберу сайт, научу чат-бота отвечать клиентам и настрою онлайн-школу. Всё сам, всё понятно, на связи от начала до конца.</p>
       <div class="acts"><a class="btn" href="#contact">Обсудить проект</a><a class="btn alt" data-page="cases">Посмотреть работы</a></div>
     </div>
@@ -193,11 +193,11 @@ footer.f a{margin-left:18px;font-weight:800}
     <div class="path" id="path" data-rv></div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="sh"><span class="tag" style="background:var(--yl);color:var(--ink)">Цены</span><h2>Сколько стоит?</h2><p>Ориентиры — точную сумму скажу после короткого разговора.</p></div>
-    <div class="prices" id="prices" data-rv></div>
-    <div class="center"><a class="btn alt" data-page="price">Все цены и калькулятор</a></div>
-  </section>
+
+
+
+
+
 
   <section style="padding-top:0">
     <div class="sh"><span class="tag" style="background:var(--gr)">Отзывы</span><h2>Ни одного плохого отзыва</h2></div>
@@ -230,7 +230,7 @@ $('cQ').textContent='«'+D.feature.review.text+'» — '+D.feature.review.who+',
 $('works').innerHTML=D.all.slice(1,7).map((c,i)=>`<a class="clay wk" style="--r:${i%2?1.5:-1.5}deg" data-rv ${c.url?`href="${c.url}" target="_blank" rel="noopener"`:'href="#contact"'}><img src="${c.img}" alt="${c.t}" loading="lazy"><div class="bd"><h4>${c.t}</h4><span class="fc"><b>${c.f[0]}</b>${c.f[1]}</span></div></a>`).join('');
 const SC=['var(--or)','var(--li)','var(--bl)','var(--gr)','var(--pk)'];
 $('path').innerHTML=D.steps.map(([b,s],i)=>`<div><b style="background:${SC[i]}">${i+1}</b><h4>${b}</h4><span>${s}</span></div>`).join('');
-$('prices').innerHTML=D.prices.map(([a,b])=>`<div class="clay"><span>${a}</span><b>${b}</b></div>`).join('');
+
 const AC=['var(--pk)','var(--or)','var(--gr)'];
 $('revs').innerHTML=D.reviews.map((r,i)=>`<article class="clay rev" data-rv><span class="st">★★★★★</span><p>«${r.text}»</p><footer><span class="av" style="background:${AC[i]}">${r.ini}</span><div><b>${r.who}</b><br><small>${r.role}</small></div></footer></article>`).join('');
 /* глазки следят за курсором */
