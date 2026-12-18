@@ -135,3 +135,57 @@ h1{font-size:clamp(30px,8.4vw,47px)}h2{font-size:34px;margin-bottom:24px}
 footer{gap:18px}footer .brand{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--ink:#191816;--blue:#b73a0c;--paper:#f6f3ec;--line:#d8d3c9}
+body{overflow-x:clip}
+.front header{background:#121210;color:#fcf9f2;border-color:#ffffff20}
+.brand b,.front .pill,.front .hero .btn,.dock a:last-child{background:#ff7139;color:#17120e}
+.front .pill{background:#fcf9f2}
+.front header a:hover,.front .hero a:hover{color:#ff8959}
+.front .pill:hover,.front .hero .btn:hover{background:#ff925e;color:#17120e}
+.front .hero{position:relative;isolation:isolate;color:#f8f6ef;grid-template-columns:44% 53%;gap:3%;padding:clamp(64px,6.6vw,112px) 0}
+.hero:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:radial-gradient(ellipse 42% 76% at 79% 47%,#532610 0,transparent 95%),#121210;z-index:-3}
+.hero[data-slide="1"]:before{background:radial-gradient(ellipse 45% 80% at 79% 47%,#173b54,transparent),#111214}
+.hero h1{font-size:min(6.65vw,98px);line-height:.98;letter-spacing:-.067em;text-wrap:initial}
+.hero em{color:#ff7842;letter-spacing:-.065em;font-size:1.13em}
+.dot{color:#ff7842}
+.hero p{color:#c3bfb9;font-size:clamp(17px,1.35vw,20px);max-width:42ch}
+.person img{background:#e8dfce}
+.show{position:relative;min-width:0}
+.hero .stage{position:relative;aspect-ratio:1.38;background:none;padding:0;overflow:visible;display:block}
+.orbit{position:absolute;inset:0;pointer-events:none;transform:rotate(-22deg)}
+.orbit i{position:absolute;inset:4% -4%;border:1px solid #ffab713d;border-radius:50%}
+.orbit i:nth-child(2){inset:-1% -10%}
+.orbit i:nth-child(3){inset:-6% -16%}
+.orbit i:first-child:after,.orbit i:last-child:before{content:"";width:12px;height:12px;border-radius:50%;background:#ff7736;box-shadow:0 0 25px #ff7036;position:absolute;top:50%;left:-6px}
+.orbit i:last-child:before{left:58%;top:0;width:8px;height:8px}
+.hero .stage a{position:absolute;inset:0;overflow:visible;background:none;box-shadow:none}
+.hero .screen{position:absolute;top:12%;left:3%;width:89%;aspect-ratio:1.6;border-radius:3% / 5%;border:clamp(3px,.5vw,8px) solid #242426;box-shadow:0 0 0 1px #777,0 30px 45px #0008;transform:perspective(1200px) rotateY(-9deg) rotateZ(-4deg);object-fit:cover}
+.hero .phone{position:absolute;right:1%;bottom:1%;width:23%;aspect-ratio:.48;border:clamp(3px,.4vw,6px) solid #121212;border-radius:17% / 8%;box-shadow:0 0 0 1px #aaa,0 16px 30px #0009;transform:rotate(7deg);object-fit:cover;object-position:center}
+.hero .order{object-position:center;width:34%;aspect-ratio:1.18;border-radius:14px}
+.controls{margin:clamp(20px,3vw,46px) 0 0 5%;position:relative}
+.controls small{color:#c9c1b6}
+.controls button{border-color:#ffffff61}
+.controls button:hover{background:#ff7139;color:#131210}
+.front #works{border:0}
+.front #works h2{margin-bottom:48px}
+.work>div{border-radius:8px;padding:5%;background:#e7dfd2}
+.work:nth-child(3n+2)>div{background:#dbdfeb}
+.work:nth-child(3n)>div{background:#d9e6df}
+.work img{box-shadow:0 12px 24px #291b0f1f}
+.proof .label:before,.proof .btn{background:#ff7139}
+.stats{color:#ff8959}
+#botchat-mount{background:#ede5da}
+@media(max-width:920px){
+.front nav{background:#121210}
+.front .hero{grid-template-columns:100%;gap:28px;padding:42px 0}
+.hero h1{font-size:min(13.2vw,86px);margin:22px 0}
+.hero p{margin-bottom:18px}.hero .actions{margin-top:22px}
+.show{margin:auto;max-width:580px}.hero .stage{aspect-ratio:1.5}
+.controls{margin:28px 0 0}.controls div{font-size:15px}
+.hero:before{background:radial-gradient(ellipse 80% 35% at 65% 76%,#532610,transparent),#121210}
+}
+@media(max-width:480px){.hero .person{font-size:12px}.hero .person img{width:36px;height:36px}.hero p{font-size:16px}.controls button{width:36px;height:36px}.front .hero{padding-top:28px}.hero .actions{gap:12px}}
+.front .hero{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);overflow:clip}
+.hero:before{inset:0}
+@media(min-width:921px){.hero h1{font-size:min(5.8vw,85px);letter-spacing:-.055em}}
+.hero em{letter-spacing:-.045em}

@@ -11,9 +11,9 @@ module.exports = function studio(root, metrics, domain) {
   const file = src => (images[src] || src).replace(domain,'');
   const portrait = '/img/3366-6336-4861-a230-666439386134-noroot.webp';
   const byId = id => c.cases.find(x=>x.id===id);
-  const featured = ['cafe-shop','maxfit','ekskurpiter','sb-jador','nizhavtovykup','vera-portfolio'];
+  const featured = ['cafe-shop','maxfit','ekskurpiter','sb-jador','nizhavtovykup','pro-technik'];
   const projects = [...new Set([...featured.map(byId),...c.cases])];
-  const titles = {'cafe-shop':'Кафе «Приятного аппетита»',maxfit:'Школа MAXFIT',ekskurpiter:'Экскурпитер','sb-jador':'Салон «Жадор»',nizhavtovykup:'НижАвтоВыкуп','vera-portfolio':'Портфолио Веры'};
+  const titles = {qledger:'QLedger · Финансовая платформа','cafe-shop':'Кафе «Приятного аппетита»',maxfit:'Школа MAXFIT',ekskurpiter:'Экскурпитер','sb-jador':'Салон «Жадор»',nizhavtovykup:'НижАвтоВыкуп','vera-portfolio':'Портфолио Веры'};
   const title = x=>esc(titles[x.id]||x.title);
   const route = x=>'/portfolio/'+x.id+'/';
   const groups = [
@@ -50,12 +50,12 @@ module.exports = function studio(root, metrics, domain) {
   <label class="agree"><input type="checkbox" required> <span>Согласен на обработку данных согласно <a href="/ai/politica.html" target="_blank">политике конфиденциальности</a></span></label>
   <button type="submit" class="btn">Получить оценку ↗</button><p role="status"></p></form></section>`;
   const foot = `<footer>${logo}<a href="/styles.html">Сменить стиль</a><a href="/ai/blog.html">Блог</a><a href="/#faq">Вопросы</a><a href="/ai/politica.html">Конфиденциальность</a></footer><div class="dock"><a href="/portfolio/">Работы</a><a href="#contact">Обсудить проект ↗</a></div>`;
-  const slides = ['cafe-shop','ekskurpiter','vera-portfolio'];
-  const hero = `<div class="hero"><div><div class="person"><img src="${portrait}" alt="">Дизайнер и технический специалист</div>
-  <h1>Создаю сайты<br>и автоматизирую<br><em>продажи</em></h1>
-  <p>Проектирую в Figma, собираю на Tilda, запускаю чат‑ботов и онлайн‑школы. Подключаю оплату и передачу заявок в CRM.</p>
+  const slides = ['qledger','ekskurpiter','cafe-shop'];
+  const hero = `<div class="hero" data-slide="0"><div><div class="person"><img src="${portrait}" alt="">Дизайнер и технический специалист</div>
+  <h1>Сайты и боты<br>для вашего<br><em>бизнеса</em><span class="dot">.</span></h1>
+  <p>Разрабатываю сайты на Tilda, собираю чат‑ботов и запускаю онлайн‑школы. От первого макета в Figma до первой оплаты.</p>
   <div class="actions">${ask('')}<a href="#works">Смотреть работы ↓</a></div></div>
-  <div class="show"><div class="stage">${slides.map((id,i)=>{const x=byId(id);return `<a href="${route(x)}" ${i?'hidden':''}><span>● ● ●</span><img ${i?'loading="lazy"':'fetchpriority="high"'} alt="${title(x)}" src="${file(x.cover)}"></a>`}).join('')}</div>
+  <div class="show"><div class="stage"><div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>${slides.map((id,i)=>{const x=byId(id);return `<a href="${route(x)}" ${i?'hidden':''}><img class="screen" ${i?'loading="lazy"':'fetchpriority="high"'} alt="${title(x)}" src="${file(x.cover)}">${i<2?`<img class="phone" alt="" src="/img/${id}-mobile.webp">`: `<img class="phone order" alt="" src="${file(x.gallery[4].src)}">`}</a>`}).join('')}</div>
   <div class="controls"><div aria-live="polite">${slides.map((id,i)=>`<a href="${route(byId(id))}" ${i?'hidden':''}><small>0${i+1} / 03 · ${esc(byId(id).type)}</small>${title(byId(id))} ↗</a>`).join('')}</div><button aria-label="Предыдущий проект">←</button><button aria-label="Следующий проект">→</button></div></div></div>`;
   const home=hero+section('works','Портфолио','Избранные работы',gallery(featured.map(byId))+'<a class="more" href="/portfolio/">Все '+projects.length+' работ →</a>')+proof+section('services','Услуги','Чем могу помочь',services)+demo+costs+about+steps+section('reviews','Отзывы','Слово заказчикам',reviews(quotes))+faq;
   const urls=[], hash = f=>require('crypto').createHash('sha256').update(read('assets/'+f)).digest('hex').slice(0,10);
@@ -71,7 +71,7 @@ module.exports = function studio(root, metrics, domain) {
 <title>${full}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${domain+url}">
 <meta property="og:title" content="${full}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${domain+image}"><meta property="og:url" content="${domain+url}"><meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/studio.css?v=${css}">
-<script defer src="/assets/typography.js?v=${typeVersion}"></script><script defer src="/assets/studio.js?v=${js}"></script>${metrics}</head><body data-bot-version="${botVersion}">${header}<main class="wrap">${body}${contact(initial)}${foot}</main></body></html>`);
+<script defer src="/assets/typography.js?v=${typeVersion}"></script><script defer src="/assets/studio.js?v=${js}"></script>${metrics}</head><body class="${url==='/'?'front':'inner'}" data-bot-version="${botVersion}">${header}<main class="wrap">${body}${contact(initial)}${foot}</main></body></html>`);
     urls.push(url);
   };
   const intro=(k,h,p)=>`<div class="intro">${label(k)}<h1>${esc(h)}</h1><p>${esc(p)}</p></div>`;

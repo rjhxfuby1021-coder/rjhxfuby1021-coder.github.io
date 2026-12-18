@@ -25,6 +25,7 @@
   let current=0;
   all('.controls button').forEach((btn,i)=>btn.onclick=()=>{
     current=(current+(i?1:-1)+slides.length)%slides.length;
+    $(".hero").dataset.slide=current;
     slides.forEach((s,j)=>{s.hidden=names[j].hidden=j!==current});
   });
   const filters=all('[data-filter]');
