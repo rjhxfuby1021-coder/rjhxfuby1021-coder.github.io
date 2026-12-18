@@ -172,7 +172,72 @@ a{color:inherit;text-decoration:none}
     </div>
   </header>
   <h2 class="ch-tabs">12 вариантов оформления</h2>
-  <nav class="grid" data-panel="mood" aria-label="Выбор стиля сайта">
+  <style>
+.compare{max-width:1280px;margin:22px auto 42px;padding:20px;background:#1a1918;color:white;border-radius:22px;font:16px Arial,sans-serif}
+.compare summary{cursor:pointer;font-weight:bold;padding:6px}
+.compare button,.compare select,.compare a{display:inline-block;font:inherit;border:0;border-radius:20px;padding:10px 15px;background:#383735;color:white;cursor:pointer;margin:8px 0}
+.compare a:last-child,.compare [aria-pressed=true]{background:#ff824c;color:#191715}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.viewport{overflow:hidden;margin:auto;border-radius:12px;background:white}
+.viewport iframe{display:block;border:0;transform-origin:top left;pointer-events:none}
+.grid .c:hover{transform:translateY(-5px)}
+@media(max-width:740px){.pair{grid-template-columns:100%}.compare{padding:12px}}
+@media(prefers-reduced-motion:reduce){.grid .c:hover{transform:none}}
+</style>
+<details class="compare"><summary>Сравнить два стиля на компьютере и телефоне</summary>
+<button aria-pressed="true">Компьютер</button> <button aria-pressed="false">Телефон</button>
+<div class="pair"></div></details>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const root=document.querySelector('.compare'),pair=root.querySelector('.pair');
+ const cards=Array.from(document.querySelectorAll('.grid a.c[href]'));
+ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+   for(const a of cards){
+     let timer,preview;
+     a.addEventListener('mouseenter',()=>{timer=setTimeout(()=>{
+       preview=document.createElement('iframe');
+       preview.tabIndex=-1;preview.setAttribute('sandbox','allow-scripts');preview.setAttribute('aria-hidden','true');
+       preview.style.cssText='position:absolute;inset:0;width:1366px;height:'+Math.ceil(1366*a.clientHeight/a.clientWidth)+'px;transform-origin:top left;transform:scale('+a.clientWidth/1366+');border:0;pointer-events:none;z-index:20;background:white';
+       preview.src=a.href;a.append(preview);
+     },450)});
+     a.addEventListener('mouseleave',()=>{clearTimeout(timer);preview?.remove()});
+   }
+ }
+ const names=cards.map(a=>a.querySelector('.nm b').textContent.replace(/\u00ad/g,''));
+ let phone=false;
+ function resize(){
+   for(const frame of pair.querySelectorAll('iframe')){
+     const box=frame.parentElement,w=phone?390:1366,h=phone?790:870;
+     const scale=Math.min(1,box.parentElement.clientWidth/w);
+     Object.assign(box.style,{height:h*scale+'px',width:w*scale+'px'});
+     Object.assign(frame.style,{width:w+'px',height:h+'px',transform:'scale('+scale+')'});
+   }
+ }
+ function pane(i){
+   const el=document.createElement('div');
+   el.innerHTML='<select aria-label="Стиль '+(i+1)+'"></select><div class="viewport"><iframe tabindex="-1" sandbox="allow-scripts" title="Пример оформления"></iframe></div><a>Открыть ↗</a> <a>Хочу такой стиль →</a>';
+   pair.append(el);
+   const select=el.querySelector('select'),[open,choose]=el.querySelectorAll('a');
+   names.forEach((name,j)=>select.add(new Option(name,j)));
+   select.value=i+1;
+   select.onchange=()=>{
+     const j=+select.value;
+     open.href=cards[j].href;
+     el.querySelector('iframe').src=open.href;
+     choose.href='index.html?style='+encodeURIComponent(names[j])+'#contact';
+   };
+   select.onchange();
+ }
+ root.ontoggle=()=>{
+   if(!root.open){pair.replaceChildren();return}
+   pane(0);pane(1);resize();
+ };
+ const modes=root.querySelectorAll('button');
+ modes.forEach((b,i)=>b.onclick=()=>{phone=!!i;modes.forEach(m=>m.setAttribute('aria-pressed',m===b));resize()});
+ window.addEventListener('resize',resize);
+});
+</script>
+<nav class="grid" data-panel="mood" aria-label="Выбор стиля сайта">
     <a class="c s0" data-group="mood" href="/ai/"><div class="top"><i>00</i><em>Две темы</em></div><div class="chat" aria-hidden="true"><span>Как узнать цену?</span><span>Расскажите о задаче.</span></div><div class="nm"><b>ИИшный</b><span>Светлая и тёмная темы, ответы на вопросы</span></div><span class="go">→</span></a>
     <a class="c s1" data-group="mood" href="business/"><div class="top"><i>01</i><em>Строгая сетка</em></div><div class="nm"><b>Деловой</b><span>Сетка, цифры и факты — для тех, кто ценит время</span></div><span class="bar"></span><span class="go">→</span></a>
     <a class="c s2" data-group="mood" href="creative/"><div class="top"><i>02</i><em>Коллаж</em></div><div class="ph"><img src="https://texspeckps.ru/img/ekskurpiter-cover.webp" alt=""></div><div class="nm"><span class="hand">с характером</span><b>Творческий</b><span>Коллаж и истории проектов — для тех, кто выбирает сердцем</span></div><span class="go">→</span></a>

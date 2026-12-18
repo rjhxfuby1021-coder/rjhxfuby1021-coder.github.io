@@ -16,6 +16,93 @@
     document.body.classList.toggle('at-contact',entry.isIntersecting);
   }).observe($('#contact'));
   let preset=task.value;
+  const plans = {
+    'Сайт':['Лендинг','Сайт компании','Интернет-магазин'],
+    'Бот':['Онлайн-запись','Продажи','Консультации'],
+    'Онлайн-школа':['Первый запуск','Перенос курсов','Настройка кабинета'],
+    'Автоматизация':['Передача заявок в CRM','Рассылки','Оплата и выдача доступа'],
+    'Нужна консультация':['Получать больше заявок','Сократить ручную работу','Обновить дизайн']
+  };
+  const prompts=['Что вам нужно?','Выберите задачу','Что уже есть?','Когда начать?'];
+  const answers=[];
+  const builder=$('#builder');
+  function option(label,action){
+    const button=document.createElement('button');
+    button.type='button';button.textContent=label;button.onclick=action;builder.append(button);
+  }
+  function draw(){
+    const n=answers.length;
+    builder.replaceChildren();
+    const header=document.createElement('strong');
+    header.tabIndex=-1;
+    header.textContent=n===4?'Состав проекта':(n+1)+' / 4 · '+prompts[n];
+    builder.append(header);header.focus({preventScroll:true});
+    const options=[Object.keys(plans),plans[answers[0]],['Только идея','Готовые материалы','Действующий проект'],['В ближайшие дни','В течение месяца','Обсудим сроки']];
+    if(n===4){
+      const scope=['структура, дизайн, сборка и проверка сайта','сценарий, настройка и проверка диалога','структура курсов, настройка кабинета и доступов','схема обмена данными, подключение и тест','разбор задачи и план действий'][Object.keys(plans).indexOf(answers[0])];
+      const summary=answers.join(' · ')+'. В план входит '+scope+'.';
+      const p=document.createElement('p');p.textContent=summary;builder.append(p);
+      option('Добавить в заявку →',()=>{
+        const value=[task.value.trim(),summary].filter(Boolean).join('\n');
+        if(value.length>task.maxLength){p.textContent='Сократите текст заявки, чтобы добавить план.';return}
+        task.value=value;goal('plan_added');task.focus();builder.replaceChildren();answers.length=0;begin();
+      });
+    }else options[n].forEach(label=>option(label,()=>{answers.push(label);draw()}));
+    option('← Назад',()=>{builder.replaceChildren();if(answers.length){answers.pop();draw()}else begin()});
+  }
+  function begin(){option('Собрать задачу за 4 шага →',()=>{goal('plan_started');draw()})}
+  begin();
+  const style=new URLSearchParams(location.search).get('style');
+  if(style && style.length<60 && !task.value)task.value='Нравится оформление «'+style+'». ';
+  const buttons=all('.walk button');
+  buttons.forEach(b=>b.onclick=()=>{
+    buttons.forEach(el=>{el.setAttribute('aria-pressed',el===b);el.nextElementSibling.hidden=el!==b});
+  });
+  buttons[0]?.click();
+  const photos=all('.device a,.shots a');
+  if(photos.length){
+    const viewer=document.createElement('dialog');
+    viewer.className='viewer';
+    viewer.innerHTML='<div><button aria-label="Назад">←</button><span aria-live="polite"></span><button aria-label="Далее">→</button><button aria-label="Закрыть">×</button></div><img alt="">';
+    document.body.append(viewer);
+    let at=0;
+    const show=i=>{
+      at=(i+photos.length)%photos.length;
+      const link=photos[at];
+      viewer.querySelector('img').src=link.href;
+      viewer.querySelector('img').alt=link.firstElementChild.alt;
+      viewer.querySelector('span').textContent=(at+1)+' / '+photos.length;
+      viewer.scrollTop=0;
+    };
+    photos.forEach((a,i)=>a.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();viewer.showModal();show(i);
+    });
+    const [prev,next,close]=viewer.querySelectorAll('button');
+    prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);close.onclick=()=>viewer.close();
+    viewer.onkeydown=e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()};
+  }
+  const events=$('#events');
+  if(events){
+    const states={web_watch:'Просмотр вебинара',web_pay:'Переход к оплате',ch_renew:'Продление подписки',ch_off:'Подписка отключена',lm_check:'Проверяем подписку',lm_q_ok:'Вопрос принят',quiz_calc:'Считаем баллы',quiz_res:'Подбираем результат',quiz_aband:'Напоминание о тесте',wh_spin:'Розыгрыш приза',wh_res:'Результат розыгрыша',ld_phone:'Запрашиваем телефон',ld_way:'Выбор способа связи',ld_card:'Карточка заявки в CRM',ld_measure_ok:'Заявка на замер',rf_share:'Персональная ссылка',rf_hist:'История приглашений',rf_cab:'Кабинет участника',bk_5:'Услуга выбрана',bk_6:'Мастер выбран',bk_7:'Дата выбрана',bk_8:'Проверяем свободные окна',bk_9:'Время выбрано',bk_10:'Запрашиваем контакт',bk_11:'Сверяем данные записи',bk_12:'Запись создана',bk_12_seen:'Администратор получил уведомление',bk_13:'Напоминание о визите',bk_cancel:'Запись отменена',bk_cancel_seen:'Время снова доступно',bk_drop:'Черновик удалён'};
+    let history=[];
+    const badge=document.createElement('div');badge.className='mobile-event';$('#botchat-mount').before(badge);
+    window.addEventListener('demo-step',({detail:id})=>{
+      if(id.endsWith('_intro'))history=[];
+      const note=states[id]||(id.endsWith('_intro')?'Диалог начат':id.endsWith('_exit')?'Сценарий завершён':id.endsWith('_crm')?'Обновляем карточку в CRM':id.includes('seen')?'Уведомление сотруднику':id==='menu'?'Выбор сценария':'');
+      if(!note)return;
+      if(history.at(-1)!==note)history.push(note);
+      badge.textContent='Демо · '+note;
+      events.replaceChildren(...history.slice(-3).map(t=>{const row=document.createElement('div');row.textContent='✓ '+t;return row}));
+    });
+  }
+  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+  const stageEl=$('.stage');
+  if(stageEl&&motion.matches&&matchMedia('(pointer:fine)').matches){
+    stageEl.onpointermove=e=>{const r=stageEl.getBoundingClientRect();stageEl.style.translate=(e.clientX-r.left-r.width/2)*.025+'px '+(e.clientY-r.top-r.height/2)*.03+'px'};
+    stageEl.onpointerleave=()=>stageEl.style.translate='';
+  }
+
   document.addEventListener('click',e=>{
     if(!menu.contains(e.target))toggle(false);
     const a=e.target.closest('a');

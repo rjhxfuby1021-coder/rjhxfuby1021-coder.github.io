@@ -1380,6 +1380,7 @@ function createEngine({ api, cfg, botUsername, store, users, timers, referral, d
       await api.sendMessage(chatId, text, { reply_markup: mk });
     }
 
+    if (cfg.WEB && typeof window !== "undefined") window.dispatchEvent(new CustomEvent("demo-step", {detail:id}));
     if (cfg.onScenario && /_(intro|exit)$/.test(id)) {
       const start = id.replace(/_exit$/, '_intro');
       const code = Object.keys(SCENARIO_LINKS).find(key => SCENARIO_LINKS[key] === start);
